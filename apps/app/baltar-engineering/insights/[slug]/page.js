@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import SiteNav from '../../../components/Site/SiteNav';
+import Shell from '../../site/Shell';
 import { SITE_URL, pageMeta } from '../../../../lib/seo';
 import { INSIGHTS, INSIGHTS_PATH, formatDate, getInsight } from '../posts';
 import ArticleBody from '../ArticleBody';
@@ -41,8 +41,7 @@ export default async function InsightPage({ params }) {
   };
 
   return (
-    <div className={styles.page}>
-      <SiteNav />
+    <Shell>
       <article className={styles.column}>
         <Link href={INSIGHTS_PATH} className={styles.back}>All insights</Link>
         <h1 className={styles.title}>{post.title}</h1>
@@ -61,13 +60,13 @@ export default async function InsightPage({ params }) {
         </ul>
         <aside className={styles.cta}>
           <p>Planning a water or wastewater project? Tell us the current and planned capacity, and we can help you work out what it needs.</p>
-          <Link href="/contact-us" className={styles.button}>Contact us</Link>
+          <Link href="/baltar-engineering#ask" className={styles.button}>Contact us</Link>
         </aside>
       </article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-    </div>
+    </Shell>
   );
 }

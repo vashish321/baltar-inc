@@ -1,0 +1,7 @@
+// name, one line, what you get, who it suits
+export const SERVICES = [
+  ['Water pipes and networks', 'We work out what size a pipe needs to be, what pressure arrives at the far end, and whether the water keeps moving enough to stay fresh.', ['A hydraulic model of the network in EPANET', 'Pressure, velocity and water age', 'A cost comparison of pipe sizes', 'A report that shows every calculation'], 'Developers, utilities and civil engineers'],
+  ['Process drawings', 'We draw the piping and instrumentation diagrams, or P&IDs, that show how a plant fits together and how it is controlled.', ['Drawing sets of any size, to ISA-5.1', 'PDF for print and DXF for AutoCAD', 'Relief valve sizing and placement', 'A clear revision history'], 'Treatment plants, manufacturers and engineering firms'],
+  ['Flow meter calibration', 'When a meter reads wrong, we use its test data to find out why and correct the formula, often without new hardware.', ['Error at every test point', 'The likely cause: the unit, the model or the installation', 'A corrected formula, ready to load', 'A note explaining what we found'], 'Meter makers, utilities and plant operators'],
+  ['Technical reports', 'We write reports for planning files, utility reviews and disputes, where someone will check every number.', ['Calculations set out step by step', 'Each requirement matched to its clause', 'An independent review of someone else’s design', 'Word and PDF, with revisions tracked'], 'Developers, planners and legal teams'],
+];

@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { SITE_URL, pageMeta } from '../../../../lib/seo';
-import MetaFooter from '../../../components/MetaStyleComponents/MetaFooter';
 import TankViewer from '../../../components/Tank/TankViewer';
-import SiteNav from '../../../components/Site/SiteNav';
 import site from '../../../components/Site/Site.module.css';
 import story from '../../../components/Site/Story.module.css';
+import Shell from '../../site/Shell';
 import { INSIGHTS_PATH, formatDate } from '../posts';
 import post from '../posts/sbr-detailed-design';
 import { CURRENT, NEXT, NOW, SETBACKS, SOURCES, STAGES } from './project';
@@ -32,10 +31,8 @@ const STATE_LABEL = { done: 'Done', now: 'We are here', later: 'To come' };
 
 export default function SbrStatusPage() {
   return (
-    <div className={site.page}>
+    <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <SiteNav />
-      <main>
         <div>
           <header className={story.head}>
             <p className={story.kicker}><Link href="/baltar-engineering">Baltar Consulting</Link></p>
@@ -92,12 +89,10 @@ export default function SbrStatusPage() {
           <h2>Planning a small treatment plant?</h2>
           <p>Send us what you have, even if it is only a flow estimate. We’ll tell you which stage you are at and what is missing.</p>
           <div className={site.buttons}>
-            <Link href="/contact-us" className={site.solid}>Talk to us</Link>
+            <Link href="/baltar-engineering#ask" className={site.solid}>Talk to us</Link>
             <Link href={INSIGHTS_PATH} className={site.outline}>All updates</Link>
           </div>
         </section>
-      </main>
-      <MetaFooter />
-    </div>
+    </Shell>
   );
 }

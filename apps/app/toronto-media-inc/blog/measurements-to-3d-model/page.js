@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { SITE_URL, pageMeta } from '../../../../lib/seo';
-import MetaFooter from '../../../components/MetaStyleComponents/MetaFooter';
 import Picture from '../../../components/Site/Picture';
-import SiteNav from '../../../components/Site/SiteNav';
 import site from '../../../components/Site/Site.module.css';
 import story from '../../../components/Site/Story.module.css';
+import Shell from '../../site/Shell';
 import RenderDemo from '../../studio/RenderDemo';
 import { POSTS } from '../posts';
-import styles from './Project.module.css';
 
 const PATH = '/toronto-media-inc/blog/measurements-to-3d-model';
 const post = POSTS.find((p) => p.slug === 'measurements-to-3d-model');
@@ -44,11 +42,9 @@ const jsonLd = {
 
 export default function ProjectPage() {
   return (
-    <div className={site.page}>
+    <Shell ground="#f4f5f7">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <SiteNav />
-      <main>
-        <div className={styles.top}>
+        <div>
           <header className={story.head}>
             <p className={story.kicker}><Link href="/toronto-media-inc">Toronto Media</Link></p>
             <h1>Type the size. See the piece.</h1>
@@ -70,7 +66,7 @@ export default function ProjectPage() {
           <h2>Try the idea.</h2>
           <p>Change a measurement and the piece rebuilds itself. We made this demonstration for this page. It is not Pionare’s own software.</p>
         </section>
-        <div className={styles.demo}><RenderDemo /></div>
+        <div className={story.section}><RenderDemo /></div>
 
         <section className={story.section}>
           <h2>Would it work for your business?</h2>
@@ -84,12 +80,10 @@ export default function ProjectPage() {
           <h2>Tell us what your customers struggle to picture.</h2>
           <p>We’ll tell you whether a 3D tool is worth building, or whether a better web page would do.</p>
           <div className={site.buttons}>
-            <Link href="/contact-us" className={site.solid}>Start a project</Link>
+            <Link href="/toronto-media-inc#start" className={site.solid}>Start a project</Link>
             <Link href="/toronto-media-inc" className={site.outline}>Web design services</Link>
           </div>
         </section>
-      </main>
-      <MetaFooter />
-    </div>
+    </Shell>
   );
 }

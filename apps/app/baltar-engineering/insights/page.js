@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import SiteNav from '../../components/Site/SiteNav';
+import own from '../../components/Own/Own.module.css';
+import Shell from '../site/Shell';
 import { pageMeta } from '../../../lib/seo';
 import { INSIGHTS, INSIGHTS_PATH, formatDate } from './posts';
-import styles from './insights.module.css';
 
 export const metadata = pageMeta({
   title: 'Water Engineering Insights | Baltar Consulting',
@@ -14,25 +14,13 @@ export const metadata = pageMeta({
 
 export default function InsightsPage() {
   return (
-    <div className={styles.page}>
-      <SiteNav />
-      <div className={styles.column}>
-        <h1 className={styles.title}>Insights</h1>
-        <p className={styles.intro}>
-          Project updates, rule changes and design questions in water and wastewater engineering, explained with sources.
-        </p>
-        <ul className={styles.list}>
-          {INSIGHTS.map((post) => (
-            <li key={post.slug} className={styles.listItem}>
-              <time dateTime={post.date} className={styles.meta}>{formatDate(post.date)}</time>
-              <h2 className={styles.listTitle}>
-                <Link href={`${INSIGHTS_PATH}/${post.slug}`}>{post.title}</Link>
-              </h2>
-              <p className={styles.listText}>{post.description}</p>
-            </li>
-          ))}
+    <Shell>
+      <header className={own.title}><h1>Water engineering updates.</h1><p>Projects, rule changes and design questions, explained with sources.</p></header>
+      <section className={own.wrap}>
+        <ul className={own.rows}>
+          {INSIGHTS.map((p) => <li key={p.slug}><h2><Link href={`${INSIGHTS_PATH}/${p.slug}`}>{p.title}</Link></h2><div><p>{p.description}</p><p><time dateTime={p.date}>{formatDate(p.date)}</time></p></div></li>)}
         </ul>
-      </div>
-    </div>
+      </section>
+    </Shell>
   );
 }

@@ -21,7 +21,7 @@
 .rows h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
 .rows p { font-size: 1.0625rem; line-height: 1.5; color: #3c4b4e; }
 
-.close { margin-top: clamp(80px, 13vh, 140px); padding: clamp(80px, 13vh, 130px) 22px; background: #e9edee; text-align: center; }
+.close { margin-top: clamp(80px, 13vh, 140px); padding: clamp(80px, 13vh, 130px) 22px; text-align: center; }
 .close h2 { margin: 0 auto; }
 .close p { max-width: 560px; margin: 16px auto 28px; font-size: 1.1875rem; line-height: 1.45; color: #3c4b4e; text-wrap: balance; }
 .fine { max-width: 1024px; margin: 0 auto !important; padding: clamp(48px, 8vh, 80px) 22px 0 !important; font-size: 0.9375rem; line-height: 1.55; color: var(--soft); }
