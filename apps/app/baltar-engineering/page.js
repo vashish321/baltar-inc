@@ -63,7 +63,7 @@ const PROJECTS = [
   },
   {
     ref: 'BALENG-005',
-    client: 'Francis Beland',
+    client: 'Private client',
     sector: 'Chemical / Process Engineering',
     country: 'Canada',
     title: 'P&ID Package Design — Multi-Zone Process Plant',
@@ -74,7 +74,7 @@ const PROJECTS = [
   },
   {
     ref: 'BALENG-007',
-    client: 'Barth O\'Neill',
+    client: 'Private client',
     sector: 'Water Infrastructure',
     country: 'Ireland',
     title: 'Hydraulic Analysis & Uisce Éireann Technical Submission — Kilcummin',

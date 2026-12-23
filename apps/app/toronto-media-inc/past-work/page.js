@@ -20,7 +20,7 @@ function FadeUp({ children, delay = 0, style = {} }) {
   );
 }
 
-const FILTERS = ['All', 'Web Dev', 'UX Research', 'Branding', 'SEO', 'E-Commerce'];
+const FILTERS = ['All', 'Web Dev', 'UX Research'];
 
 const PROJECTS = [
   {
@@ -36,7 +36,7 @@ const PROJECTS = [
   },
   {
     id: 2,
-    client: 'Leslie Dan Faculty of Pharmacy — University of Toronto',
+    client: 'U of T Leslie Dan Faculty of Pharmacy',
     type: 'UX Research',
     year: '2023',
     tags: ['UX Research', 'Focus Groups', 'Journey Mapping', 'Higher Education'],
@@ -44,50 +44,6 @@ const PROJECTS = [
     summary: 'We ran a multi-phase UX engagement for the Leslie Dan Faculty of Pharmacy at U of T. Starting with stakeholder interviews and focus groups, we mapped pain points across three distinct user groups: undergraduate students, graduate researchers, and industry partners. Storyboarding sessions revealed navigation gaps that were causing high bounce rates on key pages like admissions and continuing education.',
     outcomes: ['12 focus groups across 3 user cohorts', 'Pain point hierarchy established for 8 core journeys', 'Storyboard-to-wireframe pipeline delivered', 'Redesign recommendations adopted by internal team'],
     sector: 'Higher Education',
-  },
-  {
-    id: 3,
-    client: 'Toronto Medical Clinics Network',
-    type: 'Web Dev',
-    year: '2024',
-    tags: ['Booking Systems', 'PHIPA Compliance', 'Multi-Location', 'Healthcare'],
-    headline: 'A unified digital front-end for a network of Toronto-area medical clinics.',
-    summary: 'We designed and developed a PHIPA-compliant web platform for a growing network of family medicine and specialist clinics across the GTA. Each clinic location has a branded sub-page, live appointment availability, online intake forms, and a patient portal handoff. SEO was optimized for neighborhood-level search — "family doctor North York", "walk-in clinic Scarborough" — driving measurable increases in new patient bookings.',
-    outcomes: ['Online booking adoption up 78% in 90 days', 'Rank #1–3 for 14 local medical search terms', 'PHIPA-compliant intake forms eliminate paper', 'Average page load under 1.2s across all locations'],
-    sector: 'Healthcare',
-  },
-  {
-    id: 4,
-    client: 'GTA Retail Collective',
-    type: 'E-Commerce',
-    year: '2024',
-    tags: ['Shopify', 'Conversion Optimization', 'Retail', 'E-Commerce'],
-    headline: 'Multi-vendor e-commerce platform uniting independent GTA retailers under one digital roof.',
-    summary: 'A consortium of 18 independent Toronto-area retailers needed a shared e-commerce presence to compete with big-box online stores. We built a Shopify-based multi-vendor platform with individual seller dashboards, shared cart functionality, and a curated editorial front-end that drives discovery. Conversion rate optimization — including checkout flow A/B testing and mobile UX improvements — was central to the engagement.',
-    outcomes: ['18 vendors onboarded in 6 weeks', 'Checkout conversion rate: 3.1% (industry avg: 1.8%)', 'Mobile accounts for 71% of orders', 'Average order value up 23% via upsell modules'],
-    sector: 'Retail / E-Commerce',
-  },
-  {
-    id: 5,
-    client: 'Northside Tourism Bureau',
-    type: 'SEO',
-    year: '2024',
-    tags: ['Tourism', 'Local SEO', 'Content Strategy', 'Google Maps'],
-    headline: 'Putting a Toronto-area tourism board on the map — literally and digitally.',
-    summary: 'The Northside Tourism Bureau was invisible online despite representing some of the most visited parks, trails, and attractions north of Toronto. We executed a comprehensive local SEO strategy: Google Business Profile optimization for 22 attractions, schema markup for events and places, a content strategy targeting high-volume travel search terms, and a new editorial hub publishing seasonal guides.',
-    outcomes: ['Google Maps impressions up 340% in 6 months', '22 attraction profiles fully optimized', 'Organic traffic up 180% YoY', '1st page rankings for 31 tourism-related keywords'],
-    sector: 'Tourism / Government',
-  },
-  {
-    id: 6,
-    client: 'Fusion Financial Advisors',
-    type: 'Branding',
-    year: '2023',
-    tags: ['Brand Identity', 'Logo Design', 'Financial Services', 'Web Design'],
-    headline: 'A rebrand that built trust before clients ever walked in the door.',
-    summary: 'Fusion Financial came to us looking like a 2008 brand in a 2024 market. We ran competitor landscape analysis, surveyed their existing client base, and developed a new brand identity built around clarity, confidence, and approachability. The new wordmark, colour system, and web presence immediately elevated their perceived authority — critical in a trust-based industry.',
-    outcomes: ['New brand live across all touchpoints in 8 weeks', 'Client intake inquiries up 41% post-launch', 'Website bounce rate down from 68% to 34%', 'Featured in Toronto Finance Digest'],
-    sector: 'Financial Services',
   },
 ];
 
@@ -108,7 +64,7 @@ export default function PastWorkPage() {
             Work that<br /><span style={{ color: LIME }}>speaks for itself</span>
           </h1>
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'rgba(255,255,255,0.5)', maxWidth: 580, lineHeight: 1.7 }}>
-            From government utilities to university faculties, healthcare networks to independent retailers — we build digital products that perform.
+            From government utilities to university faculties, we build digital products that perform.
           </p>
         </FadeUp>
       </section>

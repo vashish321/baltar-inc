@@ -25,7 +25,7 @@ const PROJECTS = [
   {
     ref: 'BALENG-007',
     year: '2026',
-    client: 'Barth O\'Neill',
+    client: 'Private client',
     country: 'Ireland',
     sector: 'Water Infrastructure',
     discipline: 'Hydraulics',
@@ -56,7 +56,7 @@ const PROJECTS = [
   {
     ref: 'BALENG-005',
     year: '2025',
-    client: 'Francis Beland',
+    client: 'Private client',
     country: 'Canada',
     sector: 'Process Engineering',
     discipline: 'P&ID Design',

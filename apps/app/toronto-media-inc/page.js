@@ -124,7 +124,7 @@ The redesign reduced the average time-to-information from 4.2 clicks to 1.8, and
     outcomes: ['WCAG 2.1 AA compliant', '67% mobile traffic increase', '4.2 → 1.8 avg. click depth', '400+ pages restructured'],
   },
   {
-    client: 'Leslie L. Dan Faculty of Pharmacy',
+    client: 'U of T Leslie Dan Faculty of Pharmacy',
     type: 'Post-Secondary / UX Research',
     year: '2022',
     tags: ['UX Research', 'Focus Groups', 'Ideation', 'Storyboarding', 'Pain Points'],
@@ -135,19 +135,6 @@ Pain points surfaced quickly: students couldn't locate placement scheduling, res
 
 Journey maps revealed 12 distinct pain points across 5 user flows. The redesign consolidated three separate portals into a single authenticated hub, reduced the student support ticket volume by 41%, and earned a 4.7/5 satisfaction score in post-launch usability testing.`,
     outcomes: ['12 pain points identified & resolved', '3 portals → 1 unified hub', '41% reduction in support tickets', '4.7/5 usability score'],
-  },
-  {
-    client: 'Multi-Location Medical Clinics',
-    type: 'Healthcare / Medical Practice',
-    year: '2022–2024',
-    tags: ['Patient Portal', 'Online Booking', 'PHIPA', 'Accessibility', 'Local SEO'],
-    headline: 'Bringing modern digital infrastructure to GTA medical practices.',
-    body: `Across a series of family medicine and specialist clinic engagements in Toronto, Scarborough, and Mississauga, we developed a repeatable framework for medical practice digital presence that addresses the unique intersection of regulatory compliance, patient accessibility, and local search visibility.
-
-Each project began with a patient journey audit — mapping the digital experience from first Google search to confirmed appointment. We integrated PHIPA-compliant online booking systems, built patient information portals with bilingual support, and redesigned contact flows with accessible design patterns suited for elderly and mobility-impaired users.
-
-Local SEO strategy was central to each deployment: structured data for medical organisations, Google Business Profile optimisation with accurate service areas, and neighbourhood-specific landing pages driving "walk-in clinic near me" and "family doctor [neighbourhood]" traffic. Practices saw an average 55% increase in new patient inquiries from organic search within six months.`,
-    outcomes: ['PHIPA-compliant booking systems', '55% avg. organic inquiry growth', 'Bilingual patient portals', 'Top 3 local rankings for target keywords'],
   },
 ];
 

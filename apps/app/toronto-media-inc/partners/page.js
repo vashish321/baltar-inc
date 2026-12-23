@@ -73,13 +73,7 @@ const PARTNERS = [
 
 const CLIENTS = [
   { name: 'Ontario Clean Water Agency', sector: 'Government', year: '2023' },
-  { name: 'Leslie Dan Faculty of Pharmacy — U of T', sector: 'Higher Education', year: '2023' },
-  { name: 'Toronto Medical Clinics Network', sector: 'Healthcare', year: '2024' },
-  { name: 'GTA Retail Collective', sector: 'E-Commerce', year: '2024' },
-  { name: 'Northside Tourism Bureau', sector: 'Tourism', year: '2024' },
-  { name: 'Fusion Financial Advisors', sector: 'Finance', year: '2023' },
-  { name: 'Baltar International', sector: 'Consulting', year: '2024' },
-  { name: 'Savour & Sip Hospitality', sector: 'Hospitality', year: '2024' },
+  { name: 'U of T Leslie Dan Faculty of Pharmacy', sector: 'Higher Education', year: '2023' },
 ];
 
 const PARTNER_TYPES = [
