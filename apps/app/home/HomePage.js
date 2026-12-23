@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import BusinessLink from '../components/Site/BusinessLink';
 import Picture from '../components/Site/Picture';
 import SiteNav from '../components/Site/SiteNav';
 import site from '../components/Site/Site.module.css';
@@ -10,7 +10,7 @@ function Buttons({ links }) {
   return (
     <div className={site.buttons}>
       {links.map(([label, href], i) => (
-        <Link key={href} href={href} className={i ? site.outline : site.solid}>{label}</Link>
+        <BusinessLink key={href} href={href} className={i ? site.outline : site.solid}>{label}</BusinessLink>
       ))}
     </div>
   );
@@ -47,7 +47,7 @@ export default function HomePage() {
                 <p className={styles.text}>{t.text}</p>
                 <Buttons links={t.links} />
               </div>
-              <Picture src={t.image} widths={[700, 1400]} width={1400} height={1050} sizes="(max-width: 734px) 100vw, 34vw" className={styles.tileImage} />
+              <Picture src={t.image} widths={[700, 1400]} width={1400} height={1050} sizes="(max-width: 734px) 100vw, 50vw" className={styles.tileImage} />
             </section>
           ))}
         </div>

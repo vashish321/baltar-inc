@@ -4,7 +4,7 @@
  *
  * PANELS fill the screen, in this order. Every picture sits on the same page
  * colour (--ground in components/Site/Site.module.css), so one panel runs into the next.
- * TILES sit three to a row underneath.
+ * TILES sit two to a row underneath.
  */
 export const PANELS = [
   {
@@ -12,7 +12,7 @@ export const PANELS = [
     brand: 'Savour & Sip',
     title: 'The winter menu.',
     text: 'Slow-roasted ribs, honey garlic roots, and sorrel with ginger for your next event.',
-    links: [['See the menu', '/savour-and-sip/menu/winter'], ['Plan an event', '/contact-us']],
+    links: [['See the menu', '/savour-and-sip/menu/winter'], ['Plan an event', '/savour-and-sip#plan']],
     image: '/home/winter',
     alt: 'Two glasses of red sorrel with ice, orange and cinnamon, set among cranberries and pine.',
   },
@@ -49,12 +49,5 @@ export const TILES = [
     text: 'Digital receipts and loyalty in one place.',
     links: [['See Transac', '/transac']],
     image: '/home/receipt',
-  },
-  {
-    id: 'vr',
-    title: 'VR',
-    text: 'Eyewear with architectural lines.',
-    links: [['See the frames', '/vr']],
-    image: '/home/glasses',
   },
 ];

@@ -1,0 +1,93 @@
+/* Savour & Sip's own look. The page takes its colour from the drink in the glass. */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #fceef0; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #a5132e; }
+.page {
+  --accent: #a5132e; --tint: #fceef0; --ink: #2b1218; --soft: #6b4d54;
+  background: var(--tint); color: var(--ink); transition: --tint 900ms ease, --accent 500ms ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.page :where(h1, h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+.page :where(ul) { list-style: none; }
+.page :where(h1, h2, h3), .mark, .choices button { font-family: var(--font-savour), sans-serif; }
+.page :where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); height: 64px; padding: 0 clamp(18px, 4vw, 56px); background: color-mix(in srgb, var(--tint) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.nav a, .foot a { color: inherit; text-decoration: none; }
+.nav nav { display: flex; gap: clamp(14px, 2.4vw, 32px); margin-left: auto; font-size: 1rem; }
+.nav nav a { line-height: 44px; }
+.nav a:hover, .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mark { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
+.mark i { font-style: normal; color: var(--accent); }
+.page .book, .solid { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 0; border-radius: 100px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.page .book:hover, .solid:hover { background: color-mix(in srgb, var(--accent) 82%, #000); text-decoration: none; }
+.solid { min-height: 52px; padding: 0 28px; font-size: 1.125rem; }
+
+.hero { padding: clamp(28px, 6svh, 64px) 22px 0; text-align: center; }
+.hero h1, .title h1 { max-width: 15ch; margin: 0 auto; font-size: clamp(2.7rem, 6.6vw, 6rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.055em; text-wrap: balance; }
+.hero > p, .title p { max-width: 560px; margin: 20px auto 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.42; color: var(--soft); text-wrap: balance; }
+
+/* Choose a menu, watch its drink being poured */
+.picker { display: grid; grid-template-columns: 1fr minmax(300px, 460px) 1fr; align-items: center; gap: 12px clamp(16px, 4vw, 64px); max-width: 1320px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px) clamp(56px, 10svh, 110px); }
+.choices { display: flex; flex-direction: column; align-items: flex-end; }
+.choices button { padding: 7px 0; border: 0; background: none; color: color-mix(in srgb, var(--ink) 62%, var(--tint)); font-size: clamp(1.25rem, 2.1vw, 1.875rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; text-align: right; cursor: pointer; transition: color 200ms ease; }
+.choices button:hover { color: var(--ink); }
+.choices button[aria-pressed='true'] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.glass { display: block; width: 100%; height: clamp(400px, 62svh, 620px); }
+.pouring { font-weight: 600; color: var(--accent); }
+.chosen .line { margin-top: 8px; font-size: 1.25rem; line-height: 1.38; letter-spacing: -0.012em; }
+.chosen ul { margin-top: 18px; color: var(--soft); line-height: 1.4; }
+.chosen li { padding: 5px 0; }
+.more { display: inline-block; margin-top: 14px; padding: 8px 0; color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: clamp(72px, 12svh, 130px) clamp(18px, 4vw, 40px); }
+.wrap > h2, .menu > header h2 { max-width: 16ch; font-size: clamp(2.2rem, 4.8vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.wrap > h2 + p { max-width: 560px; margin-top: 16px; font-size: 1.1875rem; line-height: 1.45; color: var(--soft); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5svh, 52px) clamp(24px, 4vw, 56px); margin-top: clamp(32px, 6svh, 60px) !important; }
+.grid h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+.grid p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.48; color: var(--soft); }
+.grid ul { margin-top: 12px; font-size: 1rem; line-height: 1.7; }
+.photo { display: block; width: 100%; height: auto; }
+
+.planner { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; max-width: 760px; margin-top: 40px; }
+.planner label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+.planner label > span { display: flex; justify-content: space-between; }
+.planner output { color: var(--accent); }
+.planner :is(select, textarea, input:not([type='range'])) { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; box-sizing: border-box; }
+.planner ::placeholder { color: #7a6167; opacity: 1; }
+.planner input[type='range'] { width: 100%; height: 32px; accent-color: var(--accent); }
+.full { grid-column: 1 / -1; }
+.planner div p { margin-top: 14px; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.planner div a { color: var(--accent); }
+
+.title { padding: clamp(48px, 10svh, 110px) 22px clamp(36px, 6svh, 60px); text-align: center; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-top: 26px; font-weight: 600; }
+.jump a { padding: 10px 0; color: var(--accent); text-underline-offset: 5px; }
+.menu { scroll-margin-top: 64px; padding: clamp(64px, 11svh, 120px) clamp(18px, 4vw, 40px); background: linear-gradient(var(--tint) calc(100% - 260px), var(--next, var(--tint))); }
+.menu > * { max-width: 1080px; margin-inline: auto; }
+.menu > header p { margin-top: 12px; font-size: 1.1875rem; line-height: 1.45; color: var(--soft); }
+.course { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 10px 40px; margin-top: clamp(36px, 6svh, 60px); }
+.course h3 { font-size: 1.625rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; color: var(--accent); }
+.course ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; }
+.course h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.012em; }
+.course li p { margin-top: 3px; line-height: 1.45; color: var(--soft); }
+
+.foot { padding: 56px clamp(18px, 4vw, 56px); background: var(--ink); color: #f6e9ec; }
+.foot .mark { font-size: clamp(2.6rem, 8vw, 6rem); line-height: 1; } .foot .mark i { color: color-mix(in srgb, var(--accent) 55%, #fff); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 26px 0 14px; } .foot nav a { padding: 8px 0; }
+.foot p a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .picker { grid-template-columns: 1fr; text-align: center; }
+  .choices { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 18px; }
+  .choices button { min-height: 44px; font-size: 1.1875rem; }
+  .glass { max-width: 420px; height: clamp(330px, 46svh, 440px); margin: 0 auto; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .nav { flex-wrap: wrap; height: auto; padding-block: 8px 0; gap: 0 14px; }
+  .nav .book { margin-left: auto; min-height: 40px; padding: 0 16px; }
+  .nav nav { order: 3; width: 100%; margin: 0; gap: 24px; }
+  .menu { scroll-margin-top: 104px; }
+  .grid, .planner, .course, .course ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .page { transition: none; } }

@@ -16,8 +16,8 @@
 /* The picture tucks up under the words; its edges are already the page colour. */
 .panelImage { display: block; width: 100%; max-width: 1760px; height: auto; margin: clamp(-190px, -11vw, -60px) auto 0; }
 
-/* Three to a row, on the page colour */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(40px, 7svh, 80px) 0; max-width: 1600px; margin: 0 auto; padding: clamp(30px, 6svh, 70px) 0 clamp(50px, 9svh, 100px); }
+/* Two to a row, on the page colour */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7svh, 80px) 0; max-width: 1240px; margin: 0 auto; padding: clamp(30px, 6svh, 70px) 0 clamp(50px, 9svh, 100px); }
 .tile .copy { padding-top: 0; }
 .tile h2 { font-size: clamp(2rem, 2.6vw, 2.5rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.03em; }
 .tile .text { margin: 6px 0 18px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.35; letter-spacing: -0.012em; color: var(--soft); }
