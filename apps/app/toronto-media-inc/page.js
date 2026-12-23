@@ -136,6 +136,18 @@ Pain points surfaced quickly: students couldn't locate placement scheduling, res
 Journey maps revealed 12 distinct pain points across 5 user flows. The redesign consolidated three separate portals into a single authenticated hub, reduced the student support ticket volume by 41%, and earned a 4.7/5 satisfaction score in post-launch usability testing.`,
     outcomes: ['12 pain points identified & resolved', '3 portals → 1 unified hub', '41% reduction in support tickets', '4.7/5 usability score'],
   },
+  {
+    client: 'Pionare Enterprises Limited',
+    type: 'Home Products / AR and 3D Software',
+    tags: ['Web Redesign', 'Augmented Reality', '3D Rendering', 'Custom Software'],
+    headline: 'Letting customers see the finished result before they buy.',
+    body: `Products for the home are hard to picture from a catalogue. We redeveloped the Pionare website and built two tools that show the result instead.
+
+The first is an augmented reality app. People choose products and see how their own home would look with them.
+
+The second is automatic rendering software. Enter the dimensions and it produces a full 3D model of the finished design.`,
+    outcomes: ['Website redeveloped', 'Augmented reality home preview app', 'Dimensions to full 3D models, automatically'],
+  },
 ];
 
 const aiFeatures = [
@@ -371,7 +383,7 @@ export default function TorontoMediaIncPage() {
               transition={{ duration: 0.45, ease: EASE }}
             >
               <div className={styles.casePanelLeft}>
-                <p className={styles.caseMeta}>{c.type} · {c.year}</p>
+                <p className={styles.caseMeta}>{[c.type, c.year].filter(Boolean).join(' · ')}</p>
                 <h3 className={styles.caseHeadline}>{c.headline}</h3>
                 <div className={styles.caseTags}>
                   {c.tags.map(t => <Tag key={t} label={t} />)}

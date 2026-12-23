@@ -74,6 +74,7 @@ const PARTNERS = [
 const CLIENTS = [
   { name: 'Ontario Clean Water Agency', sector: 'Government', year: '2023' },
   { name: 'U of T Leslie Dan Faculty of Pharmacy', sector: 'Higher Education', year: '2023' },
+  { name: 'Pionare Enterprises Limited', sector: 'Home Products' },
 ];
 
 const PARTNER_TYPES = [

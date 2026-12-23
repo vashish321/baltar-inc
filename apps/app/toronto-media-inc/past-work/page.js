@@ -20,7 +20,7 @@ function FadeUp({ children, delay = 0, style = {} }) {
   );
 }
 
-const FILTERS = ['All', 'Web Dev', 'UX Research'];
+const FILTERS = ['All', 'Web Dev', 'UX Research', 'AR & 3D'];
 
 const PROJECTS = [
   {
@@ -45,6 +45,16 @@ const PROJECTS = [
     outcomes: ['12 focus groups across 3 user cohorts', 'Pain point hierarchy established for 8 core journeys', 'Storyboard-to-wireframe pipeline delivered', 'Redesign recommendations adopted by internal team'],
     sector: 'Higher Education',
   },
+  {
+    id: 3,
+    client: 'Pionare Enterprises Limited',
+    type: 'AR & 3D',
+    tags: ['Web Redesign', 'Augmented Reality', '3D Rendering', 'Custom Software'],
+    headline: 'A new website, plus tools that let customers see the finished result before they buy.',
+    summary: 'We redeveloped the Pionare website and built two visual tools to go with it. The first is an augmented reality app that shows people how their own home would look with the products they choose. The second is automatic rendering software: enter the dimensions and it produces a full 3D model of the finished design.',
+    outcomes: ['Website redeveloped', 'Augmented reality app for previewing products at home', 'Software that turns dimensions into full 3D models'],
+    sector: 'Home Products',
+  },
 ];
 
 export default function PastWorkPage() {
@@ -64,7 +74,7 @@ export default function PastWorkPage() {
             Work that<br /><span style={{ color: LIME }}>speaks for itself</span>
           </h1>
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'rgba(255,255,255,0.5)', maxWidth: 580, lineHeight: 1.7 }}>
-            From government utilities to university faculties, we build digital products that perform.
+            From government utilities to university faculties to home products, we build digital products that perform.
           </p>
         </FadeUp>
       </section>
@@ -111,7 +121,7 @@ export default function PastWorkPage() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 24, alignItems: 'start' }}>
                 <div>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12, flexWrap: 'wrap' }}>
-                    <span style={{ fontFamily: 'Courier New, monospace', fontSize: '0.58rem', letterSpacing: '0.14em', color: LIME }}>{p.year}</span>
+                    {p.year && <span style={{ fontFamily: 'Courier New, monospace', fontSize: '0.58rem', letterSpacing: '0.14em', color: LIME }}>{p.year}</span>}
                     <span style={{ fontFamily: 'Courier New, monospace', fontSize: '0.58rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.3)' }}>{p.sector}</span>
                   </div>
                   <h2 style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.7rem)', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 10 }}>{p.client}</h2>
