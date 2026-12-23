@@ -283,11 +283,11 @@ export const POSTS = [
   },
   {
     slug: 'website-cost-toronto-small-business-what-to-expect',
-    title: 'What Does a Website Cost in Toronto? A Small Business Guide for 2025',
+    title: 'What Does a Website Cost in Toronto? A Small Business Guide for 2026',
     category: 'Web Design',
-    date: 'March 30, 2025',
+    date: 'December 23, 2026',
     readTime: '6 min read',
-    excerpt: 'One of the most common questions from Toronto small business owners: "How much should I expect to pay for a professional website?" We break down the real numbers — and what separates a $3,500 site from a $500 one.',
+    excerpt: 'Most small businesses can get a good first website for about $1,000. Here is what that buys, what costs more, and what to ask before you pay.',
     tags: ['Website Cost Toronto', 'Web Design Pricing GTA', 'Small Business Website Cost', 'Toronto Web Agency'],
     body: [
       {
@@ -296,7 +296,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'Website pricing in Toronto spans a wide range: from $300 DIY Wix sites to $50,000+ custom enterprise builds. For a small business looking for a professional, effective digital presence, the realistic range in 2025 is $3,500–$15,000 for an initial build, with $500–$2,000/month for ongoing SEO, maintenance, and marketing. Understanding what drives that range will help you make a smarter investment decision.',
+        text: 'In December 2026 we looked at the prices small Canadian studios publish. Simple sites of up to three pages start around $350. A custom site of about five pages starts around $950 to $1,000. Larger sites and online stores start around $1,800 to $2,300. Big agencies charge far more, often $5,000 and up, because more people work on the project. Ours start at $950.',
       },
       {
         type: 'h2',
@@ -304,7 +304,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'At $3,500–$6,000: A custom-designed, mobile-responsive site with 5–8 pages, basic SEO setup, contact forms, and Google Analytics. Suitable for service businesses, consultants, and small retailers. At $6,000–$12,000: A more complex build with CMS integration, blog, advanced SEO architecture, e-commerce functionality, or multiple locations. At $12,000+: Custom web applications, complex booking or ordering systems, enterprise CMS, or large e-commerce platforms.',
+        text: 'From about $950: a custom site of around five pages that works on a phone, with a contact form, a map and basic SEO. That suits most service businesses, consultants and small shops. From about $1,900: around ten pages with a blog and a content plan, or a simple online store. Above that: several locations, booking and ordering systems, or a store with a large catalogue. The price goes up with the number of pages, the writing and photos you need, and anything that has to connect to another system.',
       },
       {
         type: 'h2',

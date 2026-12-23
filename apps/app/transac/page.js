@@ -13,8 +13,8 @@ const FITS = [
   ['The rewards you have', 'Points from different programs sit together, so customers see one balance.'],
 ];
 const PLANS = [
-  ['Starter', '$49 a month', 'For a shop with one location.', ['500 receipts a month', 'Works with Square', 'Basic loyalty', 'Help by email']],
-  ['Growth', '$199 a month', 'For a shop that’s adding locations.', ['5,000 receipts a month', 'Works with Clover and Lightspeed', 'Your own loyalty rules', 'Priority chat']],
+  ['Starter', 'From $29 a month', 'For a shop with one location.', ['500 receipts a month', 'Works with Square', 'Basic loyalty', 'Help by email']],
+  ['Growth', 'From $99 a month', 'For a shop that’s adding locations.', ['5,000 receipts a month', 'Works with Clover and Lightspeed', 'Your own loyalty rules', 'Priority chat']],
   ['Enterprise', 'Ask us', 'For chains and franchises.', ['Unlimited receipts', 'Works with older tills', 'Access for your developers', 'Your own account manager']],
 ];
 
@@ -36,7 +36,7 @@ export default function TransacPage() {
       <section className={own.wrap} id="pricing">
         <h2>Pricing.</h2>
         <ul className={own.grid}>{PLANS.map(([n, price, l, points]) => <li key={n}><h3>{n}</h3><p>{l}</p><b>{price}</b><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></li>)}</ul>
-        <p className={own.fine}>Prices are in Canadian dollars, before tax.</p>
+        <p className={own.fine}>Planned prices, in Canadian dollars, before tax.</p>
       </section>
 
       <section className={own.wrap} id="start">

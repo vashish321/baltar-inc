@@ -7,7 +7,7 @@ export default function ServicesPage() {
     <Shell>
       <header className={own.title}>
         <h1>Web design and SEO services in Toronto.</h1>
-        <p>Take one, or put a few together. Prices are in Canadian dollars, before HST.</p>
+        <p>Take one, or put a few together. Prices are in Canadian dollars, before HST. You approve a written quote before we start.</p>
       </header>
       <section className={own.wrap}>
         <ul className={own.rows}>

@@ -51,7 +51,7 @@ export default function TorontoMediaIncPage() {
       <section className={own.wrap}>
         <h2>What we do, and what it starts at.</h2>
         <ul className={own.grid}>{SERVICES.map(([name, line, price]) => <li key={name}><h3>{name}</h3><p>{line}</p><b>{price}</b></li>)}</ul>
-        <p className={own.fine}>Prices are in Canadian dollars, before HST. <Link href="/toronto-media-inc/services">See what each one includes</Link></p>
+        <p className={own.fine}>Prices are in Canadian dollars, before HST. You approve a written quote before we start. <Link href="/toronto-media-inc/services">See what each one includes</Link></p>
       </section>
 
       <section className={own.wrap} id="start">
