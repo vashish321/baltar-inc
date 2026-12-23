@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'Services',  href: '/baltar-engineering/services' },
   { label: 'Projects',  href: '/baltar-engineering/projects' },
   { label: 'Expertise', href: '/baltar-engineering/expertise' },
+  { label: 'Insights',  href: '/baltar-engineering/insights' },
 ];
 
 export default function BCNav() {

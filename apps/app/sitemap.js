@@ -1,11 +1,13 @@
 import { SITE_URL } from '../lib/seo';
+import { INSIGHTS, INSIGHTS_PATH } from './baltar-engineering/insights/posts';
 import { POSTS } from './toronto-media-inc/blog/posts';
 
-// Public pages. Blog posts are added automatically from posts.js.
+// Public pages. Articles are added automatically from their posts files.
 const PAGES = [
   '',
   '/baltar-engineering',
   '/baltar-engineering/expertise',
+  '/baltar-engineering/insights',
   '/baltar-engineering/projects',
   '/baltar-engineering/services',
   '/baltar-international',
@@ -42,6 +44,10 @@ const PAGES = [
 export default function sitemap() {
   return [
     ...PAGES.map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...INSIGHTS.map((post) => ({
+      url: `${SITE_URL}${INSIGHTS_PATH}/${post.slug}`,
+      lastModified: new Date(post.updated ?? post.date),
+    })),
     ...POSTS.map((post) => ({
       url: `${SITE_URL}/toronto-media-inc/blog/${post.slug}`,
       lastModified: new Date(`${post.date} UTC`),
