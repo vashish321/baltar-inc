@@ -2,7 +2,7 @@
 
 import styles from './ContactUs.module.css';
 import { useState } from 'react';
-import { getApiEndpoint } from '@/lib/config';
+import { CONTACT_EMAIL, openEmail } from '@/lib/email';
 
 export default function ContactUsComponent() {
   const [form, setForm] = useState({
@@ -15,66 +15,24 @@ export default function ContactUsComponent() {
     message: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showModal, setShowModal] = useState(false);
-
-  const showSuccessModal = () => {
-    setShowModal(true);
-    setTimeout(() => setShowModal(false), 5000); // Auto close after 5 seconds
-  };
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const quoteData = {
-        serviceType: 'FRONTEND_WEB_DESIGN',
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        company: form.company,
-        websiteType: form.websiteType,
-        budget: form.budget,
-        message: form.message
-      };
-
-      const response = await fetch(getApiEndpoint('/api/quotes'), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(quoteData)
-      });
-
-      const result = await response.json();
-
-      if (result.success) {
-        showSuccessModal();
-        // Reset form
-        setForm({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          websiteType: '',
-          budget: '',
-          message: '',
-        });
-      } else {
-        throw new Error(result.error || 'Failed to submit quote request');
-      }
-
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('Sorry, there was an error submitting your inquiry. Please try again or contact us directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    openEmail('Website quote request', {
+      Name: form.name,
+      Email: form.email,
+      Phone: form.phone,
+      Company: form.company,
+      'Website type': form.websiteType,
+      Budget: form.budget,
+      Message: form.message,
+    });
+    setShowModal(true);
   };
 
   return (
@@ -90,6 +48,7 @@ export default function ContactUsComponent() {
             <input
               type="text"
               name="name"
+              aria-label="Full name"
               placeholder="Full Name"
               className={styles.input}
               value={form.name}
@@ -103,6 +62,7 @@ export default function ContactUsComponent() {
             <input
               type="email"
               name="email"
+              aria-label="Email"
               placeholder="Email"
               className={styles.input}
               value={form.email}
@@ -116,6 +76,7 @@ export default function ContactUsComponent() {
             <input
               type="tel"
               name="phone"
+              aria-label="Phone number"
               placeholder="Phone Number"
               className={styles.input}
               value={form.phone}
@@ -128,6 +89,7 @@ export default function ContactUsComponent() {
             <input
               type="text"
               name="company"
+              aria-label="Company name"
               placeholder="Company Name (Optional)"
               className={styles.input}
               value={form.company}
@@ -139,6 +101,7 @@ export default function ContactUsComponent() {
           <div className={styles.inputGroup}>
             <select
               name="websiteType"
+              aria-label="Website type"
               className={styles.input}
               value={form.websiteType}
               onChange={handleChange}
@@ -158,6 +121,7 @@ export default function ContactUsComponent() {
           <div className={styles.inputGroup}>
             <select
               name="budget"
+              aria-label="Budget"
               className={styles.input}
               value={form.budget}
               onChange={handleChange}
@@ -175,6 +139,7 @@ export default function ContactUsComponent() {
           <div className={styles.inputGroup}>
             <textarea
               name="message"
+              aria-label="Message"
               rows="5"
               placeholder="Tell us about your project..."
               className={`${styles.input} ${styles.textarea}`}
@@ -185,8 +150,8 @@ export default function ContactUsComponent() {
             <span className={styles.focusBorder}></span>
           </div>
 
-          <button type="submit" className={styles.button} disabled={isSubmitting}>
-            {isSubmitting ? 'Sending...' : 'Send Message'}
+          <button type="submit" className={styles.button}>
+            Write the Email
           </button>
         </form>
       </div>
@@ -196,12 +161,9 @@ export default function ContactUsComponent() {
         <div className={styles.modalOverlay}>
           <div className={styles.successModal}>
             <div className={styles.modalIcon}>🚀</div>
-            <h3>Project Inquiry Submitted Successfully!</h3>
-            <p>Thank you for your interest in our web development services. We'll review your requirements and get back to you within 24 hours.</p>
+            <h3>One more step: press Send in your email app</h3>
+            <p>Your request is filled in and ready there. If nothing opened, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
             <div className={styles.modalActions}>
-              <a href="/client-dashboard" className={styles.dashboardLink}>
-                Track Your Project
-              </a>
               <button
                 className={styles.modalCloseButton}
                 onClick={() => setShowModal(false)}

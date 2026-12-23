@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import styles from './ContactUs.module.css';
+import { CONTACT_EMAIL, openEmail } from '@/lib/email';
 
 export default function ContactUsPage() {
   const [formData, setFormData] = useState({
@@ -23,12 +24,13 @@ export default function ContactUsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // For now, just show success message
+    openEmail('Website enquiry', {
+      Name: formData.name,
+      Email: formData.email,
+      Phone: formData.phone,
+      Message: formData.description
+    });
     setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', description: '' });
-    }, 3000);
   };
 
   const containerVariants = {
@@ -77,8 +79,14 @@ export default function ContactUsPage() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
             >
-              <h3>Thank you for your message!</h3>
-              <p>We'll get back to you within 24 hours.</p>
+              <h3>One more step: press Send in your email app</h3>
+              <p>
+                Your message is filled in and ready there. If nothing opened, write to{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
+              <button type="button" className={styles.submitButton} onClick={() => setIsSubmitted(false)}>
+                Back to my message
+              </button>
             </motion.div>
           ) : (
             <form className={styles.form} onSubmit={handleSubmit}>
@@ -140,8 +148,11 @@ export default function ContactUsPage() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Send Message
+                Write the Email
               </motion.button>
+              <p className={styles.subtitle}>
+                This opens your email app. See our <Link href="/privacy-policy">privacy policy</Link>.
+              </p>
             </form>
           )}
         </motion.div>

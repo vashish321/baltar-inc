@@ -1,5 +1,6 @@
 'use client';
 
+import { CONTACT_EMAIL, openEmail } from '@/lib/email';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
@@ -311,15 +312,15 @@ export default function PageContent() {
   const px = isMobile ? '24px' : isTablet ? '40px' : '80px';
   const py = isMobile ? '64px' : isTablet ? '80px' : '120px';
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, type: 'hospitality' }),
-      });
-    } catch {}
+    openEmail('Savour & Sip event enquiry', {
+      Name: formData.name,
+      Email: formData.email,
+      Guests: formData.guests,
+      Date: formData.date,
+      Message: formData.message,
+    });
     setFormSent(true);
   };
 
@@ -649,8 +650,8 @@ export default function PageContent() {
             {formSent ? (
               <motion.div key="success" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} style={{ textAlign: 'center', padding: '64px 0' }}>
                 <div style={{ width: 48, height: 48, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', fontSize: '1.2rem', color: '#fff' }}>✓</div>
-                <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '1.6rem', fontWeight: 400, color: INK, margin: '0 0 12px' }}>Thank You</h3>
-                <p style={{ fontSize: '0.9rem', color: MUTED, lineHeight: 1.7 }}>We'll be in touch within 24 hours to discuss your event.</p>
+                <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '1.6rem', fontWeight: 400, color: INK, margin: '0 0 12px' }}>One more step: press Send in your email app</h3>
+                <p style={{ fontSize: '0.9rem', color: MUTED, lineHeight: 1.7 }}>Your enquiry is filled in and ready there. If nothing opened, write to <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: INK }}>{CONTACT_EMAIL}</a>.</p>
               </motion.div>
             ) : (
               <motion.form key="form" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -661,8 +662,10 @@ export default function PageContent() {
                   { label: 'Preferred Date', field: 'date', type: 'date', placeholder: '' },
                 ].map(({ label, field, type, placeholder }) => (
                   <div key={field}>
-                    <label style={{ fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: INK, display: 'block', marginBottom: 10, fontWeight: 600 }}>{label}</label>
+                    <label htmlFor={`enquiry-${field}`} style={{ fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: INK, display: 'block', marginBottom: 10, fontWeight: 600 }}>{label}</label>
                     <input
+                      id={`enquiry-${field}`}
+                      required={field === 'name' || field === 'email'}
                       type={type}
                       placeholder={placeholder}
                       value={formData[field]}
@@ -674,8 +677,9 @@ export default function PageContent() {
                   </div>
                 ))}
                 <div>
-                  <label style={{ fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: INK, display: 'block', marginBottom: 10, fontWeight: 600 }}>Tell Us More</label>
+                  <label htmlFor="enquiry-message" style={{ fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: INK, display: 'block', marginBottom: 10, fontWeight: 600 }}>Tell Us More</label>
                   <textarea
+                    id="enquiry-message"
                     placeholder="Describe your event, occasion, dietary requirements..."
                     rows={4}
                     value={formData.message}
@@ -689,7 +693,7 @@ export default function PageContent() {
                   onMouseEnter={e => e.currentTarget.style.background = '#3a2e29'}
                   onMouseLeave={e => e.currentTarget.style.background = INK}
                 >
-                  Send Enquiry
+                  Write the Email
                 </button>
               </motion.form>
             )}

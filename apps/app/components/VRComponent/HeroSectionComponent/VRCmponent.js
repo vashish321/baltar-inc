@@ -1,4 +1,5 @@
 'use client';
+import { CONTACT_EMAIL, openEmail } from '@/lib/email';
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
@@ -95,6 +96,7 @@ export default function VRPage() {
 
   const handleWaitlist = (e) => {
     e.preventDefault();
+    openEmail('VR waitlist', { 'Add me to the waitlist': email });
     setSubmitted(true);
   };
 
@@ -313,7 +315,7 @@ export default function VRPage() {
                 style={{ display: 'flex', gap: 0, maxWidth: 440, margin: '0 auto' }}
               >
                 <input
-                  type="email" required placeholder="your@email.com" value={email}
+                  type="email" required aria-label="Email address" placeholder="your@email.com" value={email}
                   onChange={e => setEmail(e.target.value)}
                   style={{ flex: 1, padding: '0.9rem 1.2rem', background: 'transparent',
                     border: '1px solid rgba(255,255,255,0.25)', borderRight: 'none', color: '#fff',
@@ -330,7 +332,7 @@ export default function VRPage() {
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 style={{ fontFamily: SERIF, color: '#c9a84c', fontSize: '1.05rem', fontStyle: 'italic' }}
               >
-                You're on the list. We'll be in touch.
+                One more step: press Send in your email app. If nothing opened, write to {CONTACT_EMAIL}.
               </motion.p>
             )}
           </AnimatePresence>
