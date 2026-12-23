@@ -41,7 +41,7 @@ export default function TransacPage() {
 
       <section className={own.wrap} id="start">
         <h2>Get early access.</h2>
-        <p>Tell us about your shop and we’ll tell you how Transac would fit it.</p>
+        <p>Transac isn’t out yet. Tell us about your shop, and we’ll let you know when it’s ready and how it would fit.</p>
         <EmailForm business="Transac" fields={[
           { name: 'kind', label: 'What do you sell?', short: 'Business', options: ['Food and drink', 'Clothing and gifts', 'Groceries', 'Health and beauty', 'Something else'] },
           { name: 'places', label: 'How many locations?', short: 'Locations', options: ['One', 'Two to five', 'Six or more'] },
