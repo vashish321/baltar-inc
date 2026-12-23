@@ -11,7 +11,7 @@ const post = {
   description:
     'Which municipal water and sewage projects need a full environmental assessment in Ontario from January 1, 2027, with thresholds, examples and a checklist.',
   date: '2026-12-23',
-  author: null, // Set to the reviewer's name before publishing.
+  author: 'Vashish Ramoutar',
   intro:
     'From January 1, 2027, the size of a municipal water or sewage project decides how much environmental assessment it needs. In most cases the line is 100,000 litres a day. Larger projects go through a full process with a 120-day clock. Many smaller ones need only an archaeological assessment process. Some need neither.',
   body: [
