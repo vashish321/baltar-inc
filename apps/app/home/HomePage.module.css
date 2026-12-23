@@ -1,0 +1,37 @@
+.main { padding-top: 48px; }
+.intro {
+  max-width: 1024px; margin: 0 auto !important; padding: clamp(26px, 4.4vh, 44px) 22px !important;
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-align: center; text-wrap: balance;
+}
+.intro span { color: var(--soft); }
+
+/* Full-width panels */
+.panel { position: relative; height: max(clamp(600px, 88svh, 1000px), 50vw); margin-bottom: 12px; overflow: hidden; }
+.panelImage, .tileImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.panel[data-tone='dark'] .panelImage { top: 7%; height: 93%; }
+.copy { position: relative; display: flex; flex-direction: column; align-items: center; padding: clamp(36px, 6.4vh, 68px) 22px 0; text-align: center; }
+.brand { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px !important; }
+.panel h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.panel .text { max-width: 560px; margin: 12px 0 22px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.panel[data-tone='dark'], .tile[data-tone='dark'] { color: #f5f5f7; }
+
+/* Two to a row */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px 12px; }
+.tile { position: relative; height: clamp(500px, 46vw, 720px); overflow: hidden; background: #ddd; }
+.tile h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.03em; }
+.tile .text { margin: 6px 0 18px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.35; letter-spacing: -0.012em; }
+
+@media (max-width: 734px) {
+  .panel { height: clamp(600px, 92svh, 780px); }
+  .tiles { grid-template-columns: 1fr; padding: 0 0 12px; }
+  .tile { height: 520px; }
+}
+
+/* Pictures settle into place as they arrive. Browsers without support show them still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .panelImage, .tileImage { transform-origin: 50% 100%; animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .panel:first-of-type .panelImage { animation: none; }
+  }
+}
+@keyframes settle { from { transform: scale(1.09); } to { transform: scale(1); } }

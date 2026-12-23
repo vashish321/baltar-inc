@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import BCNav from '../../BCNav';
+import SiteNav from '../../../components/Site/SiteNav';
 import { SITE_URL, pageMeta } from '../../../../lib/seo';
 import { INSIGHTS, INSIGHTS_PATH, formatDate, getInsight } from '../posts';
 import ArticleBody from '../ArticleBody';
@@ -9,7 +9,7 @@ import styles from '../insights.module.css';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return INSIGHTS.map(({ slug }) => ({ slug }));
+  return INSIGHTS.filter((post) => !post.ownPage).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -42,7 +42,7 @@ export default async function InsightPage({ params }) {
 
   return (
     <div className={styles.page}>
-      <BCNav />
+      <SiteNav />
       <article className={styles.column}>
         <Link href={INSIGHTS_PATH} className={styles.back}>All insights</Link>
         <h1 className={styles.title}>{post.title}</h1>

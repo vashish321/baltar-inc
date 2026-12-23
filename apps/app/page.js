@@ -1,4 +1,4 @@
-import AppleHomePage from './components/AppleHomePage/AppleHomePage';
+import HomePage from './home/HomePage';
 import MetaFooter from './components/MetaStyleComponents/MetaFooter';
 
 export const metadata = {
@@ -11,7 +11,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <AppleHomePage />
+      <HomePage />
       <MetaFooter />
     </>
   );

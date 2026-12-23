@@ -1,0 +1,3 @@
+.top { background: #ececed; }
+/* The demo brings its own layout; it only needs the colours it expects. */
+.demo { --ink: #1d1d1f; --paper: #fff; }

@@ -1,8 +1,9 @@
-import ontarioWaterEa2027 from './ontario-environmental-assessment-water-projects-2027';
+import sbrDetailedDesign from './sbr-detailed-design';
 
 // Newest first. To add an article, create its file in this folder and list it here.
 // The index page, article page and sitemap pick it up from this list.
-export const INSIGHTS = [ontarioWaterEa2027];
+// ontario-environmental-assessment-water-projects-2027 is written but not approved yet, so it is not listed.
+export const INSIGHTS = [sbrDetailedDesign];
 
 export const INSIGHTS_PATH = '/baltar-engineering/insights';
 

@@ -29,6 +29,7 @@ const PAGES = [
   '/savour-and-sip/about',
   '/savour-and-sip/events',
   '/savour-and-sip/menu',
+  '/savour-and-sip/menu/winter',
   '/savour-and-sip/services',
   '/terms-of-service',
   '/toronto-media-inc',

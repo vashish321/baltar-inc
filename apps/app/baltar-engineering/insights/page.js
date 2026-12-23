@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import BCNav from '../BCNav';
+import SiteNav from '../../components/Site/SiteNav';
 import { pageMeta } from '../../../lib/seo';
 import { INSIGHTS, INSIGHTS_PATH, formatDate } from './posts';
 import styles from './insights.module.css';
@@ -15,11 +15,11 @@ export const metadata = pageMeta({
 export default function InsightsPage() {
   return (
     <div className={styles.page}>
-      <BCNav />
+      <SiteNav />
       <div className={styles.column}>
         <h1 className={styles.title}>Insights</h1>
         <p className={styles.intro}>
-          Rule changes and design questions in water and wastewater engineering, explained with sources.
+          Project updates, rule changes and design questions in water and wastewater engineering, explained with sources.
         </p>
         <ul className={styles.list}>
           {INSIGHTS.map((post) => (

@@ -1,5 +1,16 @@
 export const POSTS = [
   {
+    // This one has its own page in measurements-to-3d-model/, so it needs no body here.
+    slug: 'measurements-to-3d-model',
+    title: 'From Measurements to a 3D Model on Your Website',
+    category: 'Projects',
+    date: 'December 23, 2026',
+    readTime: '2 min read',
+    excerpt: 'How we built software for Pionare Enterprises that turns a set of dimensions into a full 3D model, with a demonstration you can try.',
+    tags: ['3D Product Configurator', 'Augmented Reality App', 'Web Design Toronto'],
+    body: [],
+  },
+  {
     slug: 'best-web-design-toronto-small-business-2025',
     title: 'The Best Web Design Practices for Toronto Small Businesses in 2025',
     category: 'Web Design',

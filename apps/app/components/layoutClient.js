@@ -9,6 +9,7 @@ export default function LayoutClient({ children }) {
 
   // Pages with their own full-page UI — no shared header/footer
   const isSelfContained =
+    pathname === '/' ||
     pathname.startsWith('/toronto-media-inc') ||
     pathname.startsWith('/baltar-engineering') ||
     pathname.startsWith('/savour-and-sip') ||
@@ -33,8 +34,8 @@ export default function LayoutClient({ children }) {
     pathname.startsWith('/frontend-web-design') ||
     pathname.startsWith('/transac');
 
-  // Homepage and contact: MetaHeader + MetaFooter
-  const isMetaPage = pathname === '/' || pathname === '/contact-us';
+  // Contact: MetaHeader + MetaFooter
+  const isMetaPage = pathname === '/contact-us';
 
   if (isSelfContained) {
     return (
@@ -58,8 +59,7 @@ export default function LayoutClient({ children }) {
       <div style={{ overflowX: 'hidden', width: '100%', background: '#0B0F19' }}>
         <MetaHeader />
         <main>{children}</main>
-        {/* MetaFooter is rendered inside page.js on the homepage; add it here for all other meta pages */}
-        {pathname !== '/' && <MetaFooter />}
+        <MetaFooter />
       </div>
     );
   }

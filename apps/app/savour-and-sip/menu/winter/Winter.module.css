@@ -1,0 +1,7 @@
+.top { background: #efece8; }
+.course { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 12px 40px; max-width: 1024px; margin: clamp(48px, 8vh, 80px) auto 0; padding: 0 22px; }
+.course > h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; color: #a3142b; }
+.course li { padding: 18px 0; border-top: 1px solid var(--line); }
+.course h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.course li p { margin-top: 4px; font-size: 1.0625rem; line-height: 1.45; color: #424245; }
+@media (max-width: 734px) { .course { grid-template-columns: 1fr; } }
