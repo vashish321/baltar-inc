@@ -3,6 +3,7 @@ import ComingSoon from '../components/ComingSoon/ComingSoon';
 export const metadata = {
   title: 'About Baltar Inc.',
   description: 'Learn more about Baltar Inc. — a Canadian multi-division company.',
+  robots: { index: false, follow: true },
 };
 
 export default function AboutComingSoonPage() {

@@ -19,7 +19,7 @@ export const metadata = {
   },
   description:
     "A Canadian multi-division company operating across technology, hospitality, fashion, and consultancy.",
-  metadataBase: new URL("https://baltar.ca"),
+  metadataBase: new URL("https://www.baltar.ca"),
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
