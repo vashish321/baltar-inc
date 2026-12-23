@@ -5,7 +5,7 @@ const post = {
   title: 'SBR status update: detailed design',
   metaTitle: 'SBR Wastewater Plant Design Stages, Next Steps and Setbacks',
   description:
-    'Where a sequencing batch reactor project stands at detailed design: how the tank works, the eight stages from first data to start-up, what comes next and what usually causes setbacks.',
+    'Where a sequencing batch reactor project stands at detailed design: how the tank works, the six stages from first study to start-up, what comes next and what usually causes setbacks.',
   date: '2026-12-23',
   author: null,
 };

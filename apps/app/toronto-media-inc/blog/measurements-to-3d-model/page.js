@@ -55,7 +55,7 @@ export default function ProjectPage() {
             <p className={story.lead}>For Pionare Enterprises, we built software that turns measurements into a 3D model. Here is what it does, and where the same idea could help you.</p>
           </header>
           <div className={story.wide}>
-            <Picture src="/home/cabinet" widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1050} priority alt="A wall unit that is a blue line drawing on the left and finished oak on the right." />
+            <Picture src="/home/cabinet" widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1216} priority alt="A wall unit that is a blue line drawing on the left and finished oak on the right." />
           </div>
         </div>
 

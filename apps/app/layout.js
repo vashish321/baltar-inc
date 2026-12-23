@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body>
-        <div style={{ overflowX: 'hidden', width: '100%' }}>
+        <div style={{ overflowX: 'clip', width: '100%' }}>
           <LayoutClient>{children}</LayoutClient>
         </div>
       </body>

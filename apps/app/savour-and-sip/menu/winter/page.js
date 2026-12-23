@@ -32,7 +32,7 @@ export default function WinterMenuPage() {
             </div>
           </header>
           <div className={story.wide}>
-            <Picture src="/home/winter" widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1050} priority alt="Two glasses of red sorrel with ice, orange and cinnamon, set among cranberries and pine." />
+            <Picture src="/home/winter" widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1216} priority alt="Two glasses of red sorrel with ice, orange and cinnamon, set among cranberries and pine." />
           </div>
         </div>
 

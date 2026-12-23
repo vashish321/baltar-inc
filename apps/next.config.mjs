@@ -12,6 +12,9 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [{ source: '/true-cost-index', destination: '/', permanent: true }];
+  },
   async rewrites() {
     return [
       {

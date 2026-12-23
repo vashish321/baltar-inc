@@ -10,7 +10,6 @@ const departments = [
     subsidiaries: [
       { label: 'Toronto Media Inc.', href: '/toronto-media-inc' },
       { label: 'Frontend Media Inc.', href: '/frontend-web-design' },
-      { label: 'True Cost Index', href: 'https://truecostindex-frontend-rosy.vercel.app', external: true },
       { label: 'Transac', href: '/transac' },
     ],
   },

@@ -39,7 +39,7 @@ export default function LayoutClient({ children }) {
 
   if (isSelfContained) {
     return (
-      <div style={{ overflowX: 'hidden', width: '100%' }}>
+      <div style={{ overflowX: 'clip', width: '100%' }}>
         {children}
       </div>
     );
@@ -47,7 +47,7 @@ export default function LayoutClient({ children }) {
 
   if (hasOwnFooter) {
     return (
-      <div style={{ overflowX: 'hidden', width: '100%' }}>
+      <div style={{ overflowX: 'clip', width: '100%' }}>
         <MetaHeader />
         <main>{children}</main>
       </div>
@@ -56,7 +56,7 @@ export default function LayoutClient({ children }) {
 
   if (isMetaPage) {
     return (
-      <div style={{ overflowX: 'hidden', width: '100%', background: '#0B0F19' }}>
+      <div style={{ overflowX: 'clip', width: '100%', background: '#0B0F19' }}>
         <MetaHeader />
         <main>{children}</main>
         <MetaFooter />
@@ -66,7 +66,7 @@ export default function LayoutClient({ children }) {
 
   // All other pages: MetaHeader + content + MetaFooter
   return (
-    <div style={{ overflowX: 'hidden', width: '100%', background: '#0B0F19', color: '#fff' }}>
+    <div style={{ overflowX: 'clip', width: '100%', background: '#0B0F19', color: '#fff' }}>
       <MetaHeader />
       <main>{children}</main>
       <MetaFooter />

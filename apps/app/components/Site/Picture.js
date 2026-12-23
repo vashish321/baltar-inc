@@ -6,7 +6,7 @@ export default function Picture({ src, widths, tall, alt = '', width, height, si
   const set = (name, list) => list.map((w) => `${name}-${w}.webp ${w}w`).join(', ');
   return (
     <picture>
-      {tall ? <source media="(max-width: 734px)" srcSet={set(`${src}-tall`, tall)} sizes="100vw" /> : null}
+      {tall ? <source media="(max-width: 734px)" srcSet={set(`${src}-tall`, tall)} sizes="100vw" width={1000} height={1600} /> : null}
       <img
         className={className}
         src={`${src}-${widths[widths.length - 1]}.webp`}

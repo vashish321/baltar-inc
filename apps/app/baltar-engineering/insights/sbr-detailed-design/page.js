@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { SITE_URL, pageMeta } from '../../../../lib/seo';
 import MetaFooter from '../../../components/MetaStyleComponents/MetaFooter';
+import TankViewer from '../../../components/Tank/TankViewer';
 import SiteNav from '../../../components/Site/SiteNav';
 import site from '../../../components/Site/Site.module.css';
 import story from '../../../components/Site/Story.module.css';
 import { INSIGHTS_PATH, formatDate } from '../posts';
 import post from '../posts/sbr-detailed-design';
-import CycleViewer from './CycleViewer';
 import { CURRENT, NEXT, NOW, SETBACKS, SOURCES, STAGES } from './project';
 import styles from './Status.module.css';
 
@@ -22,7 +22,7 @@ const jsonLd = {
   description: post.description,
   datePublished: post.date,
   dateModified: post.updated ?? post.date,
-  image: `${SITE_URL}/baltar-engineering/sbr-decant-1500.webp`,
+  image: `${SITE_URL}/baltar-engineering/sbr-cross-section.webp`,
   author: post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: 'Baltar Inc', url: SITE_URL },
   mainEntityOfPage: `${SITE_URL}${PATH}`,
 };
@@ -36,7 +36,7 @@ export default function SbrStatusPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteNav />
       <main>
-        <div className={`${styles.top} ${site.dark}`}>
+        <div>
           <header className={story.head}>
             <p className={story.kicker}><Link href="/baltar-engineering">Baltar Consulting</Link></p>
             <h1>One tank. Five jobs.</h1>
@@ -46,12 +46,12 @@ export default function SbrStatusPage() {
               <a href={PDF} className={site.outline}>Get the one-page PDF</a>
             </div>
           </header>
-          <CycleViewer />
+          <TankViewer explain />
         </div>
 
         <section className={story.section} id="stage">
-          <h2>Four of eight: detailed design.</h2>
-          <p>These are the stages of a typical design like this one, from the first data to a running plant.</p>
+          <h2>Three of six: detailed design.</h2>
+          <p>These are the stages of a typical sewage works project in Ontario, from the first study to a running plant.</p>
           <ol className={styles.stages}>
             {STAGES.map(([name, line], i) => (
               <li key={name} data-state={stateOf(i)}>
@@ -82,7 +82,7 @@ export default function SbrStatusPage() {
         </section>
 
         <p className={story.fine}>
-          Published <time dateTime={post.date}>{formatDate(post.date)}</time>. This page describes a typical SBR design. It does not describe or identify any one client’s project, and it is general information, not engineering advice. The pictures are computer renderings, and the page was drafted with the help of AI.
+          Published <time dateTime={post.date}>{formatDate(post.date)}</time>. This page describes a typical SBR design. It does not describe or identify any one client’s project, and it is general information, not engineering advice. The moving drawing is simplified, and the page was drafted with the help of AI.
         </p>
         <p className={story.fine}>
           Sources: {SOURCES.map(([label, url], i) => <span key={url}>{i ? '; ' : ''}<a href={url}>{label}</a></span>)}.
