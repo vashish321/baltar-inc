@@ -1,12 +1,11 @@
 /*
- * Every Savour & Sip menu. `drink` is a drink from that menu: the glass on the
- * home page pours it, and `accent` and `tint` colour the page to match.
- * `glass` names the recipe in site/glass.js.
+ * Every Savour & Sip menu. `drink` is a drink from that menu, `picture` its file
+ * in public/savour-and-sip, and `accent` the colour used beside it.
  */
 export const MENUS = [
   {
     id: "flavours-of-the-season", name: "Flavours of the Season", line: "Seasonal cooking built on local ingredients.",
-    drink: "Blackberry bourbon smash", glass: "smash", accent: "#6d1f4a", tint: "#f6ecf2",
+    drink: "Blackberry bourbon smash", picture: "smash", accent: "#6d1f4a",
     href: "/savour-and-sip/menu#flavours-of-the-season",
     courses: [
       ["Fresh and Vibrant Salads", [
@@ -52,7 +51,7 @@ export const MENUS = [
   },
   {
     id: "summer-sensation", name: "Summer Sensation", line: "Bold, fresh food for eating outdoors.",
-    drink: "Watermelon mojito", glass: "mojito", accent: "#bf2c3f", tint: "#fdeeed",
+    drink: "Watermelon mojito", picture: "mojito", accent: "#bf2c3f",
     href: "/savour-and-sip/menu#summer-sensation",
     courses: [
       ["Appetizers and Grazing Boards", [
@@ -92,7 +91,7 @@ export const MENUS = [
   },
   {
     id: "summer-crave", name: "Summer Crave", line: "Cool, easy to share, and made for warm days.",
-    drink: "Blueberry basil spritz", glass: "spritz", accent: "#40469f", tint: "#eeeffa",
+    drink: "Blueberry basil spritz", picture: "spritz", accent: "#40469f",
     href: "/savour-and-sip/menu#summer-crave",
     courses: [
       ["Signature Finger Sandwiches and Wraps", [
@@ -125,7 +124,7 @@ export const MENUS = [
   },
   {
     id: "solstice-luxe", name: "Solstice Luxe", line: "Coastal summer flavours, plated with care.",
-    drink: "Cucumber elderflower sparkler", glass: "sparkler", accent: "#37652c", tint: "#eff6ea",
+    drink: "Cucumber elderflower sparkler", picture: "sparkler", accent: "#37652c",
     href: "/savour-and-sip/menu#solstice-luxe",
     courses: [
       ["Amuse-Bouche and Starters", [
@@ -163,7 +162,7 @@ export const MENUS = [
   },
   {
     id: "carnival-heat", name: "Carnival Heat", line: "Island cooking, from pepper wings to rum cake.",
-    drink: "Rum punch", glass: "punch", accent: "#ad430b", tint: "#fef0e4",
+    drink: "Rum punch", picture: "punch", accent: "#ad430b",
     href: "/savour-and-sip/menu#carnival-heat",
     courses: [
       ["Island Starters and Street Bites", [

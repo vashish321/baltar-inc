@@ -2,12 +2,12 @@ import { Bricolage_Grotesque } from 'next/font/google';
 import Link from 'next/link';
 import styles from './Savour.module.css';
 
-const display = Bricolage_Grotesque({ variable: '--font-savour', subsets: ['latin'] });
+const display = Bricolage_Grotesque({ variable: '--display', subsets: ['latin'] });
 const LINKS = [['Menus', '/savour-and-sip/menu'], ['Events and services', '/savour-and-sip/events']];
 
-export default function Shell({ children, accent, tint }) {
+export default function Shell({ children }) {
   return (
-    <div className={`${styles.page} ${display.variable}`} data-savour="" style={accent ? { '--accent': accent, '--tint': tint } : undefined}>
+    <div className={`${styles.page} ${display.variable}`}>
       <header className={styles.nav}>
         <Link href="/savour-and-sip" className={styles.mark}>Savour <i>&amp;</i> Sip</Link>
         <nav aria-label="Savour & Sip">{LINKS.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>

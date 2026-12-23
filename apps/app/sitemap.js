@@ -14,8 +14,6 @@ const PAGES = [
   '/contact-us',
   '/cookies',
   '/le-mode-co',
-  '/le-mode-co-contact-us',
-  '/le-mode-co-subscribe',
   '/privacy-policy',
   '/savour-and-sip',
   '/savour-and-sip/events',
@@ -40,7 +38,7 @@ export default function sitemap() {
     })),
     ...POSTS.map((post) => ({
       url: `${SITE_URL}/toronto-media-inc/blog/${post.slug}`,
-      lastModified: new Date(`${post.date} UTC`),
+      lastModified: new Date(`${post.updated ?? post.date} UTC`),
     })),
   ];
 }

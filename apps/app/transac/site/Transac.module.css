@@ -1,0 +1,31 @@
+/* Transac's own look: one deep green, so the white paper stands out. */
+.page.page {
+  --ground: #0d4a38; --ink: #ffffff; --soft: #bfe0d2; --line: #2f6d59; --blue: #9ff0cb; --deep: #0d4a38; --track: -0.04em; --bar: 64px;
+}
+/* Buttons and fields are pale here, so their words are dark. */
+.page :global(header) > a:last-child, .page.page form button { color: #0a3a2c; }
+.page form button:hover, .page :global(header) > a:last-child:hover { background: #fff; }
+.page form :is(select, textarea, input) { color: #0f2b21; border-color: transparent; }
+.page form ::placeholder { color: #4d6a5e; }
+
+.hero h1 { max-width: 28ch; }
+.show h2 { max-width: 14ch; }
+.hero h1, .show h2 { margin: 0 auto; font-size: clamp(2.7rem, 6.2vw, 5.75rem); font-weight: 700; line-height: 0.97; letter-spacing: -0.05em; text-wrap: balance; }
+.hero p, .show > p { max-width: 620px; margin: 18px auto 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.42; color: var(--soft); text-wrap: balance; }
+
+.show { padding-top: clamp(90px, 16svh, 180px); text-align: center; overflow: clip; scroll-margin-top: 0; }
+.show > :is(h2, p) { padding: 0 22px; }
+.wide { display: block; width: max(100%, 860px); height: auto; margin: 10px 0 0 50%; translate: -50% 0; }
+.pair { display: block; width: min(100%, 900px); height: auto; margin: 0 auto; }
+
+@media (max-width: 680px) { .page.page { --bar: 100px; } }
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .show > :is(h2, p) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .wide { animation: file linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .pair { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(44px); } }
+@keyframes file { from { transform: translateX(9%); } to { transform: translateX(-9%); } }
+@keyframes arrive { from { transform: translateY(90px) scale(0.86); } }

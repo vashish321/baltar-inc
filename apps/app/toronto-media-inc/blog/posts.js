@@ -12,11 +12,12 @@ export const POSTS = [
   },
   {
     slug: 'best-web-design-toronto-small-business-2025',
-    title: 'The Best Web Design Practices for Toronto Small Businesses in 2025',
+    title: 'Web Design Practices That Work for Toronto Small Businesses',
     category: 'Web Design',
     date: 'May 12, 2025',
+    updated: 'December 23, 2026',
     readTime: '7 min read',
-    excerpt: 'Toronto small businesses are competing harder than ever for online attention. Here\'s what separates the websites that convert from the ones that don\'t — and what you need to build in 2025 to stay ahead.',
+    excerpt: 'What separates websites that bring in customers from ones that don\'t, for small businesses in Toronto.',
     tags: ['Web Design Toronto', 'Small Business Website', 'GTA Web Design', 'Toronto SEO'],
     body: [
       {
@@ -25,7 +26,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'In 2025, 84% of consumers in the GTA research a business online before visiting or calling. Your website isn\'t a brochure — it\'s the first (and sometimes only) conversation you have with a potential customer. And yet, more than 60% of Toronto small business websites were last updated before 2022. That\'s a massive competitive gap — and an opportunity if you\'re willing to close it.',
+        text: 'Before people visit or call, most will look you up. Your website is the first conversation you have with them, and sometimes the only one. If it hasn\'t been touched in a few years, that is a gap a competitor can use, and one you can close.',
       },
       {
         type: 'h2',
@@ -33,7 +34,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'Over 70% of all GTA web traffic comes from mobile devices. If your site loads slowly on a phone, has tiny tap targets, or breaks on small screens, you\'re losing customers before they\'ve even read a word of your copy. Google\'s Core Web Vitals — Largest Contentful Paint, First Input Delay, Cumulative Layout Shift — are all weighted toward mobile performance. A slow mobile site will drag your search rankings regardless of how good your desktop experience is.',
+        text: 'Many of your visitors are on a phone. If your site loads slowly there, has tiny buttons or breaks on a small screen, you lose people before they read a word. Google measures this with its Core Web Vitals: how fast the main content appears, how quickly the page responds to a tap, and whether things jump around while it loads.',
       },
       {
         type: 'h2',
@@ -41,7 +42,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'Amazon found that every 100ms of page load time cost them 1% of sales. For a Toronto retailer or service provider, the math is similar. A site that loads in under 2 seconds converts significantly better than one that takes 4+. This means compressed images, server-side rendering, efficient JavaScript, and a CDN — not a shared hosting plan from 2018.',
+        text: 'A slow page loses people while they wait. The usual fixes are plain ones: compress the images, send less JavaScript, build pages ahead of time where you can, and host the site somewhere fast.',
       },
       {
         type: 'h2',
@@ -79,68 +80,71 @@ export const POSTS = [
   },
   {
     slug: 'ai-seo-gta-businesses-2025',
-    title: 'How AI is Changing SEO for GTA Businesses — and What To Do About It',
+    title: 'How to Show Up in Google\'s AI Answers',
     category: 'AI & SEO',
     date: 'May 5, 2025',
-    readTime: '9 min read',
-    excerpt: 'Google\'s AI Overviews, ChatGPT Search, and Perplexity are rewriting the rules of organic search. Here\'s what Toronto and GTA businesses need to know to stay visible in the new AI-driven search landscape.',
-    tags: ['AI SEO', 'Google AI Overviews', 'GTA Business SEO', 'Toronto Digital Marketing'],
+    updated: 'December 23, 2026',
+    readTime: '3 min read',
+    excerpt: 'Google has published what helps a page appear in its AI answers, and what doesn\'t. Here is the short version for Toronto businesses.',
+    tags: ['AI search', 'SEO', 'Toronto small business'],
     body: [
       {
         type: 'h2',
-        text: 'The Search Landscape Has Fundamentally Changed',
+        text: 'It is still the same index',
       },
       {
         type: 'p',
-        text: 'In May 2024, Google began rolling out AI Overviews — AI-generated summaries that appear above all organic search results. For millions of queries, users now get their answer directly on the results page, without clicking through to any website. Combined with the rise of ChatGPT Search and Perplexity as research tools, the traditional "rank #1 on Google" playbook is being disrupted at its foundation.',
+        text: 'Google\'s AI answers are built from pages in its normal search index. A page has to be indexed, and allowed to show a snippet, before it can be used. So the first job hasn\'t changed: make sure Google can open the page, read it and understand what it is about.',
+        source: ['Google\'s guide to AI features in Search', 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'],
       },
       {
         type: 'h2',
-        text: 'What This Means for Toronto Business Owners',
+        text: 'What you can skip',
       },
       {
         type: 'p',
-        text: 'If someone searches "best web designer Toronto" in 2025, they may see an AI-generated summary that pulls from multiple sources — and your business may or may not be cited. The businesses that get cited in AI Overviews share a few common traits: their content is structured as entities (not just keywords), they have strong E-E-A-T signals (Experience, Expertise, Authoritativeness, Trust), they publish consistently, and their data is accessible to AI crawlers.',
+        text: 'Google says you don\'t need special AI files, extra markup, or text cut into small pieces. You don\'t need to write in a special way for AI either. Structured data is still useful for some search features, but Google says it isn\'t required for AI answers. If someone wants to sell you a package of those, ask what it is for.',
       },
       {
         type: 'h2',
-        text: 'Entity-Based SEO: The New Foundation',
+        text: 'Write what only you know',
       },
       {
         type: 'p',
-        text: 'Traditional SEO optimized for keywords. AI-era SEO optimizes for entities — the people, places, businesses, products, and concepts that AI models understand as real-world objects. For a GTA business, this means: having a well-structured Google Business Profile, consistent mentions across authoritative sites (local news, industry directories, professional associations), and on-page content that clearly describes what you do, where you do it, and who you serve.',
+        text: 'Google asks for first-hand content instead of summaries of what is already online. For a small business that means your own prices, photos of your own jobs, the mistakes you see customers make, and the questions they ask on the phone. A competitor can\'t copy those from a search.',
       },
       {
         type: 'h2',
-        text: 'Structured Data Is Now Essential, Not Optional',
+        text: 'One good page beats ten thin ones',
       },
       {
         type: 'p',
-        text: 'Schema.org markup — JSON-LD structured data embedded in your site\'s HTML — tells AI models exactly what your business is, where it is, what it offers, and what people say about it. LocalBusiness schema, Service schema, Review schema, FAQ schema — these are no longer nice-to-haves. They\'re the machine-readable layer that AI search engines use to decide whether to cite you or skip you.',
+        text: 'When someone asks a question, Google\'s AI may run several related searches to answer it. It is tempting to make a page for each one. Google warns against exactly that: making many pages mainly to influence rankings breaks its spam policies, whether a person or an AI wrote them. The same goes for near-identical pages for each city. Cover the subject properly on one page instead.',
+        source: ['Google\'s spam policies', 'https://developers.google.com/search/docs/essentials/spam-policies'],
       },
       {
         type: 'h2',
-        text: 'Content That AI Can Use',
+        text: 'For local businesses',
       },
       {
         type: 'p',
-        text: 'AI search systems favour content that directly answers questions, is written at the appropriate expertise level for the topic, and is organized in a logical, scannable structure (H2s, lists, tables, definitions). For GTA businesses, this means creating service pages, blog posts, and FAQs that clearly answer the questions your customers are actually asking — not content stuffed with keywords.',
+        text: 'Google recommends keeping your Business Profile up to date, because that information can appear in its answers. Check that your hours, services and photos are right, and use the same business name everywhere. Ask real customers for reviews, and never buy them.',
       },
       {
         type: 'h2',
-        text: 'Local SEO Remains Powerful — But Needs Updating',
+        text: 'What we found on our own site',
       },
       {
         type: 'p',
-        text: 'For location-based queries ("plumber near me", "web designer Toronto", "restaurant Scarborough"), local SEO signals still matter enormously. Google Maps proximity, review recency and volume, business category alignment, and website authority all feed into local pack rankings. AI Overviews for local queries still pull heavily from Google\'s local knowledge graph. Keeping your Google Business Profile current, generating fresh reviews, and having a fast, well-structured website remain the core of local AI visibility.',
+        text: 'We checked our own site in December 2026. Most pages had the same title, there was no sitemap, and some older articles, including this one, quoted figures with no source. We gave each page its own title, added a sitemap, and took out the figures we couldn\'t back up. None of that is clever. It is what most small business sites need first.',
       },
       {
         type: 'h2',
-        text: 'Action Plan for GTA Businesses',
+        text: 'Where to start',
       },
       {
         type: 'p',
-        text: 'Start with a structured data audit — does your site have LocalBusiness, Service, and Review schema? Next, build out your entity footprint: consistent mentions across 15+ authoritative local directories and industry sites. Then assess your content: is it answering real customer questions clearly and completely? Finally, audit your Core Web Vitals — AI search engines still weight page experience as a quality signal. Businesses that do these four things in 2025 will build an AI search presence that compounds over time.',
+        text: 'Open Google Search Console, which is free. See which pages are indexed and which searches already show them. Fix the pages that are missing, then improve the ones that are close to the first page of results. Expect it to take months, and be careful with anyone who promises a position.',
       },
     ],
   },
@@ -149,13 +153,14 @@ export const POSTS = [
     title: 'Web Design for Toronto Retailers: The Complete E-Commerce Guide',
     category: 'E-Commerce',
     date: 'April 28, 2025',
+    updated: 'December 23, 2026',
     readTime: '8 min read',
-    excerpt: 'Toronto\'s retail market is intensely competitive — both in-store and online. Here\'s the complete guide to building an e-commerce presence that captures local shoppers and converts them.',
+    excerpt: 'A guide for Toronto retailers on building an online store: photos, checkout, delivery and being found by local shoppers.',
     tags: ['Retail Web Design Toronto', 'E-Commerce GTA', 'Shopify Toronto', 'Toronto Retail SEO'],
     body: [
       {
         type: 'h2',
-        text: 'Toronto Retail in 2025: The Digital Imperative',
+        text: 'Selling Online in Toronto',
       },
       {
         type: 'p',
@@ -175,7 +180,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'For Toronto retailers, product imagery is the single highest-impact element you can invest in. Clean, consistent product photography — multiple angles, lifestyle shots, and scale references — can increase conversion rates by 30–40% compared to low-quality or inconsistent images. Mobile shoppers (who make up 70%+ of retail e-commerce traffic) form purchase decisions within seconds based on visuals.',
+        text: 'For a store, product photos do more work than anything else on the page. Show several angles, the product in use, and something that gives a sense of size. Keep the lighting and background the same across the catalogue, and check every photo on a phone, where many shoppers will see it first.',
       },
       {
         type: 'h2',
@@ -191,17 +196,18 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'The average e-commerce checkout abandonment rate is 70%. For Toronto retailers, common friction points include: too many form fields, no guest checkout option, limited payment methods (Apple Pay and Google Pay are now expected), and slow page loads on checkout. Addressing these — combined with trust signals like security badges, easy return policies, and real customer reviews — can meaningfully increase completed purchases.',
+        text: 'Many shoppers fill a cart and never pay. The usual causes are too many form fields, no guest checkout, missing payment options such as Apple Pay and Google Pay, and slow pages at the last step. Fix those first. Then show your return policy and real customer reviews near the button.',
       },
     ],
   },
   {
     slug: 'toronto-healthcare-website-design-guide',
-    title: 'Healthcare Website Design in Toronto: What Clinics and Medical Practices Need to Know',
+    title: 'Healthcare Website Design in Toronto: A Guide for Clinics',
     category: 'Healthcare',
     date: 'April 18, 2025',
+    updated: 'December 23, 2026',
     readTime: '7 min read',
-    excerpt: 'A guide for Toronto medical clinics, family physicians, and healthcare organizations on building a compliant, patient-friendly web presence that drives new patient bookings.',
+    excerpt: 'A guide for Toronto medical clinics, family physicians, and healthcare organizations on building a website that protects privacy and is easy for patients to use.',
     tags: ['Healthcare Web Design Toronto', 'Medical Website GTA', 'PHIPA Compliance', 'Clinic SEO Toronto'],
     body: [
       {
@@ -210,7 +216,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'For Toronto patients, finding a doctor or clinic begins online. A 2024 survey found that 72% of patients in the GTA search Google before choosing a healthcare provider — and 48% will reject a clinic if their website appears outdated or unprofessional. Your digital presence is a trust signal before a single conversation has happened.',
+        text: 'Many patients look for a clinic online before they call one. An outdated site makes people wonder what else is out of date. Your site answers that question before anyone at the front desk does.',
       },
       {
         type: 'h2',
@@ -226,7 +232,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'Clinics that offer online appointment booking see average patient inquiry volume increase by 35–50%. Patients — especially younger patients — strongly prefer booking online over calling during office hours. Integrations with systems like Jane, Cliniko, or custom-built booking calendars allow patients to see real-time availability and self-schedule without staff intervention. Done right, it reduces administrative burden and fills appointment slots that would otherwise go empty.',
+        text: 'Many patients would rather book online than call during office hours. Systems like Jane and Cliniko, or a custom calendar, let them see open times and book without help from staff. That means fewer calls for the front desk, and cancelled times can be filled by whoever looks next.',
       },
       {
         type: 'h2',
@@ -240,11 +246,12 @@ export const POSTS = [
   },
   {
     slug: 'gta-tourism-digital-marketing-strategy',
-    title: 'Digital Marketing Strategy for GTA Tourism Businesses in 2025',
+    title: 'Digital Marketing for GTA Tourism Businesses',
     category: 'Tourism',
     date: 'April 8, 2025',
+    updated: 'December 23, 2026',
     readTime: '6 min read',
-    excerpt: 'Toronto and the Greater Toronto Area welcome over 28 million visitors annually. Here\'s how tourism businesses can capture their share through smart digital strategy — from SEO to AI-powered content.',
+    excerpt: 'How tourism businesses in Toronto and the GTA can be found by visitors, from search to content that helps people plan a trip.',
     tags: ['Tourism Marketing Toronto', 'GTA Tourism SEO', 'Tourism Website Design', 'Toronto Attractions Digital'],
     body: [
       {
@@ -253,7 +260,7 @@ export const POSTS = [
       },
       {
         type: 'p',
-        text: 'The Greater Toronto Area is Canada\'s most visited destination, drawing over 28 million domestic and international visitors annually. Hotels, attractions, tour operators, restaurants, and entertainment venues all compete for a share of this traffic — and increasingly, they compete first in Google search results, not at the hotel concierge desk.',
+        text: 'Hotels, attractions, tour operators, restaurants and venues across the GTA all want the same visitors, and most trips are planned on a screen first. If your site doesn\'t show up while people plan, or doesn\'t answer their questions when they land on it, they book somewhere else.',
       },
       {
         type: 'h2',

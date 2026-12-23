@@ -1,10 +1,10 @@
 import { pageMeta } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: "Digital Receipts and Loyalty for Retailers | Transac",
+  title: "Digital Receipts for Canadian Shops | Transac",
   absolute: true,
   description:
-    "Transac turns each purchase into a secure digital receipt and brings loyalty rewards into one place for merchants and shoppers.",
+    "Transac is building digital receipts for Canadian shops: one tap to pay, and the receipt is on your phone. Ask for early access.",
   path: '/transac',
 });
 

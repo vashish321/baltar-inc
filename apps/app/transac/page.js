@@ -1,53 +1,58 @@
 import { Gabarito } from 'next/font/google';
-import own from '../components/Own/Own.module.css';
 import EmailForm from '../components/Own/EmailForm';
+import own from '../components/Own/Own.module.css';
 import OwnShell from '../components/Own/OwnShell';
-import Till from './site/Till';
+import Scrub from '../components/Scrub/Scrub';
+import Picture from '../components/Site/Picture';
+import styles from './site/Transac.module.css';
 
 const display = Gabarito({ variable: '--display', subsets: ['latin'] });
-const COLOURS = { '--ground': '#e8f3ee', '--ink': '#0f2b21', '--soft': '#486359', '--line': '#bfd6cb', '--blue': '#0b6b47', '--deep': '#0f2b21', '--track': '-0.035em' };
+const FRAMES = [[600, 600], [1000, 1000]];
 
 const FITS = [
-  ['The till you have', 'Transac is designed to work with Clover, Square and Lightspeed.'],
-  ['The printer you have', 'An adapter picks up receipts from older printers, so you don’t have to replace the till.'],
-  ['The rewards you have', 'Points from different programs sit together, so customers see one balance.'],
-];
-const PLANS = [
-  ['Starter', 'From $29 a month', 'For a shop with one location.', ['500 receipts a month', 'Works with Square', 'Basic loyalty', 'Help by email']],
-  ['Growth', 'From $99 a month', 'For a shop that’s adding locations.', ['5,000 receipts a month', 'Works with Clover and Lightspeed', 'Your own loyalty rules', 'Priority chat']],
-  ['Enterprise', 'Ask us', 'For chains and franchises.', ['Unlimited receipts', 'Works with older tills', 'Access for your developers', 'Your own account manager']],
+  ['The till you have', 'We’re designing Transac to work with Clover, Square and Lightspeed.'],
+  ['The printer you have', 'For older tills, the plan is an adapter that picks up the receipt on its way to the printer.'],
+  ['The rewards you have', 'Points from different shops will sit beside the receipts they came from.'],
 ];
 
 export default function TransacPage() {
   return (
-    <OwnShell name="Transac" home="/transac" className={display.variable} colours={COLOURS} cta={['Get early access', '/transac#start']}
-      links={[['How it fits', '/transac#fits'], ['Pricing', '/transac#pricing']]} about="Digital receipts and loyalty for Canadian retailers.">
-      <header className={`${own.title} ${own.tight}`}>
-        <h1>Digital receipts that remember the tax and the points.</h1>
-        <p>Ring something up, then send the receipt to your phone.</p>
-      </header>
-      <Till />
+    <OwnShell name="Transac" home="/transac" className={`${display.variable} ${styles.page}`} cta={['Get early access', '/transac#start']}
+      links={[['The idea', '/transac#idea'], ['How it works', '/transac#tap']]} about="Digital receipts for Canadian shops, in development.">
+      <Scrub src="/transac/ribbon" count={44} rest={26} size={FRAMES} steps={['All that paper.', 'In your pocket.']}
+        alt="Long paper receipts winding around a phone until every receipt is on its screen.">
+        <div className={styles.hero}>
+          <h1>Digital receipts. No paper.</h1>
+          <p>One tap to pay, and the receipt is on your phone. We’re building it now.</p>
+        </div>
+      </Scrub>
 
-      <section className={own.wrap} id="fits">
-        <h2>It fits the shop you already run.</h2>
-        <ul className={own.grid}>{FITS.map(([n, l]) => <li key={n}><h3>{n}</h3><p>{l}</p></li>)}</ul>
+      <section className={styles.show} id="idea">
+        <h2>You don’t need it. Until you do.</h2>
+        <p>A return, a warranty, tax time. Receipts go straight in the bin, and the one you want has faded.</p>
+        <Picture src="/transac/row" widths={[1100, 2200]} width={2200} height={1030} className={styles.wide} alt="A long row of paper receipts with one lifted out." />
       </section>
 
-      <section className={own.wrap} id="pricing">
-        <h2>Pricing.</h2>
-        <ul className={own.grid}>{PLANS.map(([n, price, l, points]) => <li key={n}><h3>{n}</h3><p>{l}</p><b>{price}</b><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></li>)}</ul>
-        <p className={own.fine}>Planned prices, in Canadian dollars, before tax.</p>
+      <section className={styles.show} id="tap">
+        <h2>Tap once. Done.</h2>
+        <p>The plan is one tap for the payment and the receipt. If a till can’t do that, a QR code is the backup.</p>
+        <Picture src="/transac/tap" widths={[750, 1500]} width={1500} height={1260} sizes="(max-width: 900px) 100vw, 900px" className={styles.pair} alt="A phone showing a saved receipt beside a card terminal that says tap to pay." />
+      </section>
+
+      <section className={own.wrap}>
+        <h2>Made for the shop you already run.</h2>
+        <ul className={own.grid}>{FITS.map(([n, l]) => <li key={n}><h3>{n}</h3><p>{l}</p></li>)}</ul>
       </section>
 
       <section className={own.wrap} id="start">
         <h2>Get early access.</h2>
-        <p>Transac isn’t out yet. Tell us about your shop, and we’ll let you know when it’s ready and how it would fit.</p>
+        <p>Transac isn’t out yet. Tell us about your shop, and we’ll let you know when it’s ready.</p>
         <EmailForm business="Transac" fields={[
           { name: 'kind', label: 'What do you sell?', short: 'Business', options: ['Food and drink', 'Clothing and gifts', 'Groceries', 'Health and beauty', 'Something else'] },
           { name: 'places', label: 'How many locations?', short: 'Locations', options: ['One', 'Two to five', 'Six or more'] },
           { name: 'till', label: 'Which till do you use?', short: 'Till', options: ['Clover', 'Square', 'Lightspeed', 'An older till', 'Not sure'] },
           { name: 'count', label: 'Receipts in a month, roughly?', short: 'Receipts a month', placeholder: '500' },
-          { name: 'notes', label: 'Anything else?', short: 'Notes', long: true, placeholder: 'What takes too long today?' },
+          { name: 'notes', label: 'Anything else?', short: 'Notes', long: true, placeholder: 'What happens to your receipts today?' },
         ]} />
       </section>
     </OwnShell>

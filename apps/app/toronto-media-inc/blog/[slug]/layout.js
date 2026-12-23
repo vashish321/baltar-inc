@@ -7,7 +7,7 @@ export async function generateMetadata({ params }) {
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) return {};
   return pageMeta({
-    title: `${post.title} | Toronto Media Inc.`,
+    title: post.title.length > 52 ? post.title : `${post.title} | Toronto Media`,
     absolute: true,
     description: post.excerpt,
     path: `/toronto-media-inc/blog/${post.slug}`,

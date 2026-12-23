@@ -10,11 +10,11 @@ export const PANELS = [
   {
     id: 'menus',
     brand: 'Savour & Sip',
-    title: 'Pick a menu. Watch it pour.',
+    title: 'Pick a menu. Meet its drink.',
     text: 'Five catering menus for your next event, each with a drink to match.',
     links: [['See the menus', '/savour-and-sip'], ['Plan an event', '/savour-and-sip#plan']],
-    image: '/home/winter',
-    alt: 'Two glasses of red sorrel with ice, orange and cinnamon, set among cranberries and pine.',
+    image: '/home/bar',
+    alt: 'Five cocktails in different glasses, each with its own fruit.',
   },
   {
     id: 'engineering',
@@ -46,8 +46,8 @@ export const TILES = [
   {
     id: 'transac',
     title: 'Transac',
-    text: 'Digital receipts and loyalty in one place.',
+    text: 'Digital receipts. No paper.',
     links: [['See Transac', '/transac']],
-    image: '/home/receipt',
+    image: '/home/receipts',
   },
 ];

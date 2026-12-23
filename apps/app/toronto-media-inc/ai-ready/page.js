@@ -3,7 +3,7 @@ import { RESULTS } from '../site/content';
 import Shell, { ProjectForm } from '../site/Shell';
 
 const PARTS = [
-  ['Pages AI search can read', 'Google’s AI answers, ChatGPT and Perplexity quote pages that are clear about who you are, what you do and where. We structure yours that way and add the labels machines look for.'],
+  ['Pages AI search can read', 'Google’s AI answers use the same index as its normal search. We make sure your pages can be found and read there, and that they say plainly who you are, what you do and where.'],
   ['A chat assistant that knows your business', 'It answers from your own services, prices and policies, books appointments, and passes a visitor to you when it should.'],
   ['Leads that sort themselves', 'New enquiries are checked against what you’re looking for, added to your customer list and answered while they’re still interested.'],
   ['Clean data underneath', 'We set up what your site records, and connect it to your CRM, so the tools have something reliable to work from.'],

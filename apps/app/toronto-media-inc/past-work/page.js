@@ -27,6 +27,7 @@ export default function PastWorkPage() {
         <p>Students, researchers and industry partners all share one website. Before any design work, we ran focus groups with them, mapped where they got stuck, and storyboarded better routes through it.</p>
         <Storyboard />
         <p><Link href="/toronto-media-inc#start" className={own.solid}>Start a project</Link></p>
+        <p><Link href="/toronto-media-inc/partners" className={own.link}>See who we work with</Link></p>
       </section>
     </Shell>
   );

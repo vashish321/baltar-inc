@@ -1,51 +1,44 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { createGlass } from './glass';
+import Picture from '../../components/Site/Picture';
 import styles from './Savour.module.css';
 
+/* The bar: one drink for each menu. Swipe along it, or pick a menu by name. */
 export default function MenuPicker({ menus }) {
   const [at, setAt] = useState(0);
-  const canvas = useRef(null), play = useRef(null), root = useRef(null);
-  const menu = menus[at];
+  const bar = useRef(null);
 
   useEffect(() => {
-    const glass = createGlass(canvas.current);
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let frame = 0, last = 0;
-    const loop = (now) => {
-      const moving = glass.advance(Math.min((now - (last || now)) / 1000, 0.04));
-      last = now; glass.draw();
-      frame = moving ? requestAnimationFrame(loop) : 0;
-    };
-    const start = () => { if (!frame) { last = 0; frame = requestAnimationFrame(loop); } };
-    play.current = (name) => { if (calm) { glass.set(name); glass.draw(); } else { glass.pour(name); start(); } };
-    if (calm) { glass.set(menus[0].glass); glass.draw(); } else start();
-    const size = new ResizeObserver(() => { glass.resize(); glass.draw(); });
-    size.observe(canvas.current);
-    return () => { cancelAnimationFrame(frame); size.disconnect(); };
-  }, [menus]);
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setAt(Number(e.target.dataset.at)); });
+    }, { root: bar.current, rootMargin: '0px -49% 0px -49%' });
+    bar.current.querySelectorAll('[data-at]').forEach((el) => seen.observe(el));
+    return () => seen.disconnect();
+  }, []);
 
   const pick = (i) => {
-    setAt(i);
-    play.current?.(menus[i].glass);
-    const page = root.current.closest('[data-savour]');
-    page.style.setProperty('--accent', menus[i].accent);
-    page.style.setProperty('--tint', menus[i].tint);
+    const card = bar.current.children[i];
+    bar.current.scrollTo({ left: card.offsetLeft - (bar.current.clientWidth - card.clientWidth) / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
-    <div className={styles.picker} ref={root}>
+    <section className={styles.picker} aria-labelledby="bar">
+      <h2 id="bar">Pick a menu. Meet its drink.</h2>
       <div className={styles.choices} role="group" aria-label="Choose a menu">
         {menus.map((m, i) => <button key={m.id} type="button" aria-pressed={i === at} onClick={() => pick(i)}>{m.name}</button>)}
       </div>
-      <canvas ref={canvas} className={styles.glass} role="img" aria-label={`A glass of ${menu.drink.toLowerCase()}`} />
-      <div className={styles.chosen} aria-live="polite">
-        <p className={styles.pouring}>Pouring: {menu.drink}</p>
-        <p className={styles.line}>{menu.line}</p>
-        <ul>{menu.dishes.map((d) => <li key={d}>{d}</li>)}</ul>
-        <Link href={menu.href} className={styles.more}>See the {menu.name} menu</Link>
-      </div>
-    </div>
+      <ul className={styles.bar} ref={bar} tabIndex={0} aria-label="Menus and their drinks">
+        {menus.map((m, i) => (
+          <li key={m.id} data-at={i} data-on={i === at} style={{ '--accent': m.accent }}>
+            <Picture src={`/savour-and-sip/${m.picture}`} widths={[450, 900]} width={900} height={756} sizes="(max-width: 900px) 82vw, 560px" alt={`${m.drink}, the drink for ${m.name}.`} />
+            <h3>{m.drink}</h3>
+            <p>{m.line}</p>
+            <p className={styles.dishes}>{m.dishes.join(', ')}.</p>
+            <Link href={m.href} className={styles.more}>See {m.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
