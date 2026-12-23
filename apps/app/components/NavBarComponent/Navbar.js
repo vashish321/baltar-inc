@@ -17,7 +17,7 @@ const navItems = {
 
 const hrefMap = {
   'transac': '/transac',
-  'toronto media inc.': '/frontend-web-design',
+  'toronto media inc.': '/toronto-media-inc',
   'le mode co.': '/le-mode-co',
   'savour & sip': '/savour-and-sip',
   'consumer pulse': '/consumer-pulse',

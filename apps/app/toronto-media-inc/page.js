@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import own from '../components/Own/Own.module.css';
-import { SERVICES } from './site/content';
+import { RESULTS, SERVICES } from './site/content';
 import { Sorter, Storyboard } from './site/Pictures';
 import Shell, { ProjectForm } from './site/Shell';
 import SiteBuilder from './site/SiteBuilder';
@@ -45,6 +45,8 @@ export default function TorontoMediaIncPage() {
         <Storyboard />
         <Link href="/toronto-media-inc/past-work" className={own.link}>See all three projects</Link>
       </section>
+
+      <section className={own.wrap} aria-label="Results"><ul className={own.figures}>{RESULTS.map(([n, l]) => <li key={n}><b>{n}</b><p>{l}</p></li>)}</ul></section>
 
       <section className={own.wrap}>
         <h2>What we do, and what it starts at.</h2>

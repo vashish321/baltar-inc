@@ -8,8 +8,8 @@ const WAYS = [
   ['Software companies', 'We build integrations, and set your product up for shared clients.'],
 ];
 const TOOLS = [
-  ['Next.js and Vercel', 'Building and hosting'], ['Sanity', 'Content you edit yourself'], ['Shopify', 'Online stores'],
-  ['Google Analytics and Search Console', 'Measuring what works'], ['Semrush', 'Keyword research'], ['Figma', 'Design files you keep'],
+  ['Next.js and Vercel', 'Building and hosting'], ['Sanity', 'Content you edit yourself'], ['Shopify', 'Online stores. We’re a certified Shopify development partner.'],
+  ['Google Analytics and Search Console', 'Measuring what works. We’re an official integration partner.'], ['Semrush', 'Keyword research'], ['Figma', 'Design files you keep'],
   ['HubSpot', 'Customer lists and follow-up'], ['Claude and GPT', 'AI features'],
 ];
 

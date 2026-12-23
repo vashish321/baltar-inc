@@ -51,6 +51,10 @@
 .rows ul { margin-top: 14px; line-height: 1.7; }
 .rows ul li { padding-left: 1.1em; text-indent: -1.1em; } .rows ul li::before { content: '•'; display: inline-block; width: 1.1em; text-indent: 0; color: var(--blue); }
 
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 56px); }
+.figures b { display: block; font-family: var(--display), sans-serif; font-size: clamp(3.25rem, 8vw, 6.75rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; color: var(--blue); }
+.figures p { max-width: 26ch; margin-top: 10px; font-size: 1.125rem; line-height: 1.4; color: var(--soft); }
+
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; max-width: 760px; margin-top: 40px; }
 .form label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
 .form :is(select, textarea, input) { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; box-sizing: border-box; }
@@ -76,5 +80,5 @@
   .nav { flex-wrap: wrap; height: auto; padding-block: 8px 0; gap: 0 14px; }
   .nav .book { margin-left: auto; min-height: 40px; padding: 0 16px; }
   .nav nav { order: 3; width: 100%; margin: 0; gap: 20px; font-size: 0.975rem; }
-  .grid, .form, .rows > li { grid-template-columns: 1fr; }
+  .grid, .form, .figures, .rows > li { grid-template-columns: 1fr; }
 }

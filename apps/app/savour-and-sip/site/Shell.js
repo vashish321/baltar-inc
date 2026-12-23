@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from './Savour.module.css';
 
 const display = Bricolage_Grotesque({ variable: '--font-savour', subsets: ['latin'] });
-const LINKS = [['Menus', '/savour-and-sip/menu'], ['Events', '/savour-and-sip/events'], ['Services', '/savour-and-sip/services']];
+const LINKS = [['Menus', '/savour-and-sip/menu'], ['Events and services', '/savour-and-sip/events']];
 
 export default function Shell({ children, accent, tint }) {
   return (
@@ -21,13 +21,4 @@ export default function Shell({ children, accent, tint }) {
       </footer>
     </div>
   );
-}
-
-export function Courses({ courses }) {
-  return courses.map(([course, dishes]) => (
-    <section key={course} className={styles.course}>
-      <h3>{course}</h3>
-      <ul>{dishes.map(([name, line]) => <li key={name}><h4>{name}</h4><p>{line}</p></li>)}</ul>
-    </section>
-  ));
 }

@@ -1,10 +1,10 @@
 import { pageMeta } from '../../../lib/seo';
 
 export const metadata = pageMeta({
-  title: "Private, Club and Corporate Event Catering | Savour & Sip",
+  title: "Event Catering, Bar and Hospitality Services | Savour & Sip",
   absolute: true,
   description:
-    "Catering and bar service for private dinners, club events and corporate occasions in Toronto and the GTA.",
+    "Catering, bar service and staff for private dinners, weddings, clubs, offices and company events in Toronto and the GTA.",
   path: '/savour-and-sip/events',
 });
 

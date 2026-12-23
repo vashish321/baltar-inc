@@ -13,6 +13,7 @@ export default function LayoutClient({ children }) {
     pathname.startsWith('/toronto-media-inc') ||
     pathname.startsWith('/baltar-engineering') ||
     pathname.startsWith('/savour-and-sip') ||
+    pathname === '/transac' ||
     pathname === '/savour-and-sip-coming-soon' ||
     pathname.startsWith('/vr') ||
     pathname.startsWith('/le-mode-co') ||
@@ -31,8 +32,7 @@ export default function LayoutClient({ children }) {
 
   // These pages have their own branded footer — inject MetaHeader but not MetaFooter
   const hasOwnFooter =
-    pathname.startsWith('/frontend-web-design') ||
-    pathname.startsWith('/transac');
+    pathname.startsWith('/transac-');
 
   // Contact: MetaHeader + MetaFooter
   const isMetaPage = pathname === '/contact-us';

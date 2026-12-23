@@ -8,10 +8,17 @@ export const EVENTS = [
 ];
 
 export const SERVICES = [
-  ['Event catering', 'Plated dinners, buffets, family-style meals, canapés and food stations.', ['Menus built around your guests', 'Vegan, halal and gluten-free dishes', 'Setup, service and cleanup']],
-  ['Bar service', 'A drinks list designed for the event, with or without alcohol.', ['Signature cocktails', 'Wine to suit the menu', 'Alcohol-free drinks', 'Glassware, ice and garnish']],
-  ['Club kitchens', 'We run the kitchen for yacht, curling, golf and other members’ clubs, for a season or all year.', ['Menus that change with the season', 'Chefs and kitchen staff', 'Ordering and stock']],
-  ['Office dining', 'Regular lunches and one-off meals for your team.', ['Daily or weekly lunches', 'Boardroom meals', 'Team celebrations']],
-  ['Venue partnerships', 'Food and drink for halls and event spaces that have no caterer of their own.', ['Exclusive or preferred terms', 'Banquets and receptions', 'Formats to suit the room']],
-  ['Staffing', 'Kitchen and service staff for restaurants, venues and events.', ['Cooks and chefs', 'Servers, hosts and bartenders', 'Seasonal and short-notice cover']],
+  ['Food', 'Plated, buffet, family-style, canapés or food stations, with setup, service and cleanup.'],
+  ['Bar', 'Cocktails, wine and alcohol-free drinks, with the bartenders, glasses and ice.'],
+  ['Staff', 'Chefs, servers, hosts and bartenders for your event or your own restaurant.'],
+  ['Club kitchens', 'We run the kitchen at yacht, curling and golf clubs, for a season or all year.'],
+  ['Office lunches', 'Daily, weekly or one-off meals for your team.'],
+  ['Venues', 'Food and drink for halls that have no caterer of their own.'],
+];
+
+export const QUOTES = [
+  ['The team from Savour & Sip were the best bartenders I’ve ever hired. On time, dressed impeccably, and our guests loved them!', 'Sarah and Michael', 'Private wedding, Mississauga'],
+  ['From setup to cleanup, their catering team exceeded every expectation. Our guests are still talking about the food!', 'David and Lisa Chen', 'Anniversary, Markham'],
+  ['Professional, reliable, and absolutely fantastic service. They made our corporate gala seamless and elegant.', 'Jennifer Walsh', 'Corporate event planner, Ottawa'],
+  ['I was blown away by their attention to detail and how effortlessly they staffed our restaurant grand opening.', 'Chef Antonio Rodriguez', 'Restaurant manager, Toronto'],
 ];

@@ -8,11 +8,11 @@
  */
 export const PANELS = [
   {
-    id: 'winter-menu',
+    id: 'menus',
     brand: 'Savour & Sip',
-    title: 'The winter menu.',
-    text: 'Slow-roasted ribs, honey garlic roots, and sorrel with ginger for your next event.',
-    links: [['See the menu', '/savour-and-sip/menu/winter'], ['Plan an event', '/savour-and-sip#plan']],
+    title: 'Pick a menu. Watch it pour.',
+    text: 'Five catering menus for your next event, each with a drink to match.',
+    links: [['See the menus', '/savour-and-sip'], ['Plan an event', '/savour-and-sip#plan']],
     image: '/home/winter',
     alt: 'Two glasses of red sorrel with ice, orange and cinnamon, set among cranberries and pine.',
   },

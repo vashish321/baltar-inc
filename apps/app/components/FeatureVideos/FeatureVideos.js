@@ -83,8 +83,8 @@ export default function FeatureVideos() {
   const getHref = (name) => {
     const lower = name.toLowerCase();
     if (lower === 'transac') return '/transac';
-    if (lower === 'frontend web design') return '/frontend-web-design';
-    if (lower === 'toronto media inc.') return '/frontend-web-design';
+    if (lower === 'frontend web design') return '/toronto-media-inc';
+    if (lower === 'toronto media inc.') return '/toronto-media-inc';
     if(lower === 'savour & sip') return '/savour-and-sip';
     if(lower === 'le mode co.') return '/le-mode-co';
     if(lower==='vr (luxury eyewear & fashion tech)') return '/vr';

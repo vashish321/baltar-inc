@@ -1,8 +1,8 @@
 /* Savour & Sip's own look. The page takes its colour from the drink in the glass. */
-@property --tint { syntax: '<color>'; inherits: true; initial-value: #fceef0; }
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #a5132e; }
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #f6ecf2; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #6d1f4a; }
 .page {
-  --accent: #a5132e; --tint: #fceef0; --ink: #2b1218; --soft: #6b4d54;
+  --accent: #6d1f4a; --tint: #f6ecf2; --ink: #2b1218; --soft: #6b4d54;
   background: var(--tint); color: var(--ink); transition: --tint 900ms ease, --accent 500ms ease;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased;
 }
@@ -45,8 +45,6 @@
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5svh, 52px) clamp(24px, 4vw, 56px); margin-top: clamp(32px, 6svh, 60px) !important; }
 .grid h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
 .grid p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.48; color: var(--soft); }
-.grid ul { margin-top: 12px; font-size: 1rem; line-height: 1.7; }
-.photo { display: block; width: 100%; height: auto; }
 
 .planner { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; max-width: 760px; margin-top: 40px; }
 .planner label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
@@ -65,11 +63,15 @@
 .menu { scroll-margin-top: 64px; padding: clamp(64px, 11svh, 120px) clamp(18px, 4vw, 40px); background: linear-gradient(var(--tint) calc(100% - 260px), var(--next, var(--tint))); }
 .menu > * { max-width: 1080px; margin-inline: auto; }
 .menu > header p { margin-top: 12px; font-size: 1.1875rem; line-height: 1.45; color: var(--soft); }
-.course { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 10px 40px; margin-top: clamp(36px, 6svh, 60px); }
-.course h3 { font-size: 1.625rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; color: var(--accent); }
-.course ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; }
-.course h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.012em; }
-.course li p { margin-top: 3px; line-height: 1.45; color: var(--soft); }
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px clamp(24px, 4vw, 56px); margin-top: clamp(28px, 5svh, 48px) !important; }
+.courses h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+.courses ul { margin-top: 8px; line-height: 1.75; }
+
+.quotes { display: grid; gap: clamp(36px, 6svh, 56px); }
+.quotes blockquote { margin: 0; font-family: var(--font-savour), sans-serif; font-size: clamp(1.375rem, 2.3vw, 1.875rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.03em; text-wrap: pretty; }
+.quotes > li:first-child blockquote { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; }
+.quotes li p { margin-top: 14px; color: var(--soft); } .quotes li p b { color: var(--accent); }
+.rest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px clamp(24px, 4vw, 56px); }
 
 .foot { padding: 56px clamp(18px, 4vw, 56px); background: var(--ink); color: #f6e9ec; }
 .foot .mark { font-size: clamp(2.6rem, 8vw, 6rem); line-height: 1; } .foot .mark i { color: color-mix(in srgb, var(--accent) 55%, #fff); }
@@ -81,13 +83,14 @@
   .choices { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 18px; }
   .choices button { min-height: 44px; font-size: 1.1875rem; }
   .glass { max-width: 420px; height: clamp(330px, 46svh, 440px); margin: 0 auto; }
-  .grid { grid-template-columns: 1fr 1fr; }
+  .grid, .courses { grid-template-columns: 1fr 1fr; }
+  .rest { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .nav { flex-wrap: wrap; height: auto; padding-block: 8px 0; gap: 0 14px; }
   .nav .book { margin-left: auto; min-height: 40px; padding: 0 16px; }
   .nav nav { order: 3; width: 100%; margin: 0; gap: 24px; }
   .menu { scroll-margin-top: 104px; }
-  .grid, .planner, .course, .course ul { grid-template-columns: 1fr; }
+  .grid, .planner, .courses { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }

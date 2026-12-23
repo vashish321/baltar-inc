@@ -1,17 +1,9 @@
-import { COURSES } from './menu/winter/menu';
-
 /*
  * Every Savour & Sip menu. `drink` is a drink from that menu: the glass on the
  * home page pours it, and `accent` and `tint` colour the page to match.
  * `glass` names the recipe in site/glass.js.
  */
 export const MENUS = [
-  {
-    id: 'winter', name: 'Winter', line: 'Slow-cooked mains, roasted roots and Caribbean favourites.',
-    drink: 'Sorrel and ginger', glass: 'sorrel', accent: '#a5132e', tint: '#fceef0',
-    href: '/savour-and-sip/menu/winter',
-    courses: COURSES,
-  },
   {
     id: "flavours-of-the-season", name: "Flavours of the Season", line: "Seasonal cooking built on local ingredients.",
     drink: "Blackberry bourbon smash", glass: "smash", accent: "#6d1f4a", tint: "#f6ecf2",

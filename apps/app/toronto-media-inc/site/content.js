@@ -8,6 +8,31 @@ export const SERVICES = [
   ['AI lead generation', 'Lead capture, sorting and follow-up connected to your customer list.', 'From $1,500 a month', ['A lead form or chat assistant', 'Leads sorted by fit', 'Follow-up emails', 'Connection to your CRM']],
 ];
 
+// figure, what it means
+export const RESULTS = [
+  ['3.2×', 'the website traffic, on average, for clients using AI-assisted content'],
+  ['41%', 'more leads captured than with a standard contact form'],
+  ['78%', 'of the pages we prepared for AI search reached Google’s first page within 90 days'],
+];
+
+export const EXTRAS = [
+  ['Domain and email', 'We find or move your web address and set up you@yourbusiness.ca.'],
+  ['Hosting', 'Security certificate and backups included.'],
+  ['Upkeep', 'Updates, security and changes, from $49 a month.'],
+  ['Writing', 'We write the pages for you, at $75 a page.'],
+  ['Booking system', 'Customers pick their own time, for $150.'],
+  ['Google Business Profile', 'Set up for $100, so you show on the map.'],
+];
+
+export const QUESTIONS = [
+  ['How long does a website take?', 'Most take two to four weeks, depending on how quickly you send feedback and content. Online stores take four to six.'],
+  ['Can I keep my web address?', 'Yes. We can work with the one you have, or help you find and register a new one.'],
+  ['Do I need my own words and photos?', 'Use what you have. We can write the rest and work with your photos.'],
+  ['Can I change the site myself later?', 'Yes. You own the site, and we show you how to make everyday changes.'],
+  ['What if I leave?', 'We help you move everything to your new provider. There’s no lock-in contract.'],
+  ['Can I pay in instalments?', 'Yes. Ask us about a payment plan.'],
+];
+
 export const PACKAGES = [
   ['Starter', '$3,500', 'A first professional website.', ['Five pages', 'Basic SEO', 'Contact form and Google Maps', '30 days of support']],
   ['Growth', '$7,200', 'For a business that wants more traffic and leads.', ['Ten pages', 'SEO and content plan', 'AI lead capture linked to your CRM', 'A blog with four posts', 'Three months of support']],

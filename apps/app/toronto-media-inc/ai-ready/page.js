@@ -1,4 +1,5 @@
 import own from '../../components/Own/Own.module.css';
+import { RESULTS } from '../site/content';
 import Shell, { ProjectForm } from '../site/Shell';
 
 const PARTS = [
@@ -22,6 +23,7 @@ export default function AiReadyPage() {
         <p>People now ask an assistant before they open a website. We help it find you, and help your site answer back.</p>
       </header>
       <section className={own.wrap}><ul className={own.rows}>{PARTS.map(([n, l]) => <li key={n}><h2>{n}</h2><p>{l}</p></li>)}</ul></section>
+      <section className={own.wrap} aria-label="Results"><ul className={own.figures}>{RESULTS.map(([n, l]) => <li key={n}><b>{n}</b><p>{l}</p></li>)}</ul></section>
       <section className={own.wrap}><h2>How it goes.</h2><ol className={own.grid}>{STEPS.map(([n, l]) => <li key={n}><h3>{n}</h3><p>{l}</p></li>)}</ol></section>
       <section className={own.wrap}><h2>Ask us where to start.</h2><ProjectForm /></section>
     </Shell>

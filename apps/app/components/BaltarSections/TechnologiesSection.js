@@ -124,7 +124,7 @@ export default function TechnologiesSection() {
                 From basic business sites to complex platforms, we design and manage your web presence end-to-end.
               </p>
               <a 
-                href="/frontend-web-design" 
+                href="/toronto-media-inc" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className={styles.serviceLink}

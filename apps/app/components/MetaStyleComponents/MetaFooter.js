@@ -6,7 +6,6 @@ import styles from './MetaFooter.module.css';
 const footerSections = {
   'Technologies': [
     { name: 'Toronto Media Inc.', href: '/toronto-media-inc', external: false },
-    { name: 'Frontend Media Inc.', href: '/frontend-web-design', external: false },
     { name: 'Transac', href: '/transac', external: false },
   ],
   'Consulting': [

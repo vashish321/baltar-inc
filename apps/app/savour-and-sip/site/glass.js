@@ -5,7 +5,6 @@
 const INK = '#2b1218';
 const TAU = Math.PI * 2;
 const RECIPES = {
-  sorrel: { top: '#d42a47', deep: '#8f0d27', fizz: 0 },
   smash: { top: '#a33a72', deep: '#571539', fizz: 0 },
   mojito: { top: '#ff8d8a', deep: '#e5475a', fizz: 0.6 },
   spritz: { top: '#9297ea', deep: '#4b50b4', fizz: 1 },
@@ -15,7 +14,7 @@ const RECIPES = {
 
 export function createGlass(canvas) {
   const g = canvas.getContext('2d');
-  let W = 0, H = 0, name = 'sorrel', next = null, level = 0, wave = 0, time = 0, still = 0, bubbles = [], garnish = 0;
+  let W = 0, H = 0, name = 'smash', next = null, level = 0, wave = 0, time = 0, still = 0, bubbles = [], garnish = 0;
   const FULL = 0.8;
 
   const resize = () => {
@@ -45,15 +44,10 @@ export function createGlass(canvas) {
     g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.arc(x - r * 0.35, y - r * 0.38, r * 0.2, 0, TAU); g.fill();
   }
   function blackberry(x, y, r) { [[-0.5, -0.35], [0.5, -0.35], [0, -0.6], [-0.62, 0.2], [0.62, 0.2], [0, 0.1], [-0.3, 0.65], [0.35, 0.65]].forEach(([a, b]) => ball(x + a * r, y + b * r, r * 0.46, '#40204f')); }
-  function stick(x, y, l, w, a) {
-    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#a4562a'; g.strokeStyle = INK; g.lineWidth = 2;
-    [-w, 0].forEach((o) => { g.beginPath(); g.roundRect(o, -l, w, l, w * 0.4); g.fill(); g.stroke(); }); g.restore();
-  }
 
   // Behind the glass wall, standing in the drink
   function inside(s) {
     const r = s.h * 0.1;
-    if (name === 'sorrel') stick(s.cx + s.h * 0.1, s.bot - s.h * 0.28, s.h * 0.98, s.h * 0.045, 0.3);
     if (name === 'mojito') { leaf(s.cx + r * 0.6, s.top + r * 0.9, r * 2.3, -1.1); leaf(s.cx + r * 0.3, s.top + r, r * 2.1, -1.95); leaf(s.cx + r * 1.2, s.top + r, r * 1.9, -0.5); }
     if (name === 'smash') { leaf(s.cx - r * 1.1, s.top + r, r * 2.1, -1.9); leaf(s.cx - r * 0.9, s.top + r, r * 2.2, -1.15); }
     if (name === 'spritz') { leaf(s.cx + r, s.top + r, r * 2.5, -1.25, '#4d9a3f'); leaf(s.cx + r * 0.9, s.top + r, r * 2, -2, '#4d9a3f'); }
@@ -65,7 +59,6 @@ export function createGlass(canvas) {
   // Over the rim
   function rim(s) {
     const r = s.h * 0.1, l = s.cx - s.half(s.top);
-    if (name === 'sorrel') wheel(l + r * 0.5, s.top + r * 0.1, r * 1.55, '#ef8a1f', '#f9a83c', 0.2);
     if (name === 'smash') { blackberry(s.cx + r * 1.5, s.top - r * 0.75, r * 0.78); blackberry(s.cx + r * 2.9, s.top - r * 0.55, r * 0.7); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(s.cx + r * 0.1, s.top - r * 0.85); g.lineTo(s.cx + r * 4.7, s.top - r * 0.4); g.stroke(); }
     if (name === 'mojito') { g.save(); g.translate(l + r * 0.4, s.top + r * 0.5); g.rotate(-0.5); [[2.3, '#3f8f4d'], [2.02, '#f3f7d8'], [1.8, '#f2485b']].forEach(([k, c], i) => { g.fillStyle = c; g.beginPath(); g.moveTo(-r * k, 0); g.arc(0, 0, r * k, Math.PI, 0, true); g.closePath(); g.rotate(0); g.fill(); if (!i) { g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); } }); g.fillStyle = INK; [[-0.9, 0.5], [0, 0.95], [0.9, 0.5], [-0.35, 0.35], [0.4, 0.3]].forEach(([a, b]) => { g.beginPath(); g.ellipse(a * r, b * r, r * 0.09, r * 0.15, 0, 0, TAU); g.fill(); }); g.restore(); }
     if (name === 'spritz') { [[-2.6, 0], [-1.55, -0.12], [-0.5, -0.24]].forEach(([a, b]) => ball(s.cx + a * r, s.top - r * 0.6 + b * r, r * 0.52, '#3e4695')); g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(s.cx - r * 4.6, s.top - r * 0.38); g.lineTo(s.cx + r * 0.7, s.top - r * 0.98); g.stroke(); }

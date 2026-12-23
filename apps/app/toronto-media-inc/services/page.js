@@ -1,5 +1,5 @@
 import own from '../../components/Own/Own.module.css';
-import { PACKAGES, SERVICES } from '../site/content';
+import { EXTRAS, PACKAGES, QUESTIONS, SERVICES } from '../site/content';
 import Shell, { ProjectForm } from '../site/Shell';
 
 export default function ServicesPage() {
@@ -21,6 +21,14 @@ export default function ServicesPage() {
         <ul className={own.grid}>
           {PACKAGES.map(([name, price, line, points]) => <li key={name}><h3>{name}</h3><p>{line}</p><b>{price}</b><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></li>)}
         </ul>
+      </section>
+      <section className={own.wrap}>
+        <h2>Everything around the site.</h2>
+        <ul className={own.grid}>{EXTRAS.map(([name, line]) => <li key={name}><h3>{name}</h3><p>{line}</p></li>)}</ul>
+      </section>
+      <section className={own.wrap}>
+        <h2>Questions people ask first.</h2>
+        <ul className={own.rows}>{QUESTIONS.map(([q, a]) => <li key={q}><h3>{q}</h3><p>{a}</p></li>)}</ul>
       </section>
       <section className={own.wrap}><h2>Tell us what you need built.</h2><ProjectForm /></section>
     </Shell>

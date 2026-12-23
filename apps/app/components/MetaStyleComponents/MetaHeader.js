@@ -9,7 +9,6 @@ const departments = [
     name: 'Baltar Technologies',
     subsidiaries: [
       { label: 'Toronto Media Inc.', href: '/toronto-media-inc' },
-      { label: 'Frontend Media Inc.', href: '/frontend-web-design' },
       { label: 'Transac', href: '/transac' },
     ],
   },
