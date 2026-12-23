@@ -37,6 +37,7 @@ export default function SiteBuilder() {
   const draw = () => {
     cancelAnimationFrame(frame.current);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setBuilt(100); return; }
+    setBuilt(0);
     const t0 = performance.now();
     const tick = (now) => {
       const t = Math.min(1, Math.max(0, (now - t0 - 500) / 1700));

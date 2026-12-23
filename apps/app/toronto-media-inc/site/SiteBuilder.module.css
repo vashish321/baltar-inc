@@ -14,7 +14,7 @@
 .tall { position: absolute; right: 0; bottom: -5%; width: 21%; aspect-ratio: 9 / 18.5; border-radius: clamp(14px, 2.2vw, 30px); border: clamp(4px, 0.6vw, 8px) solid var(--ink); }
 .screen s { position: absolute; inset: 0 auto 0 var(--built); width: 2px; background: var(--blue); }
 
-.mock { position: absolute; inset: 0; background: var(--bg); color: var(--fg); transition: background 300ms ease; }
+.mock { position: absolute; inset: 0; background: var(--bg); color: var(--fg); }
 .mock svg { position: absolute; }
 .bar { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 4cqw; font-size: 1.5cqw; }
 .bar b { margin-right: auto; font-family: var(--display), sans-serif; font-size: 2.3cqw; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
