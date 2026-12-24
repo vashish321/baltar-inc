@@ -15,6 +15,15 @@ const nextConfig = {
   async redirects() {
     return [
       ['/true-cost-index', '/'],
+      // Old addresses Google still has on file.
+      ['/technologies/toronto-media-inc/pricing', '/toronto-media-inc/services'],
+      ['/technologies/toronto-media-inc/portfolio', '/toronto-media-inc/past-work'],
+      ['/technologies/toronto-media-inc/contact', '/toronto-media-inc#start'],
+      ['/technologies/toronto-media-inc', '/toronto-media-inc'],
+      ['/consulting/baltar-engineering', '/baltar-engineering'],
+      ['/fashion/le-mode-co', '/le-mode-co'],
+      ['/fashion/vr', '/vr'],
+      ['/sip-and-savour', '/savour-and-sip'],
       // Savour & Sip was cut down to three pages.
       ['/savour-and-sip/about', '/savour-and-sip'],
       ['/savour-and-sip/services', '/savour-and-sip/events'],
