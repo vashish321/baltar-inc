@@ -16,6 +16,9 @@
 /* The picture tucks up under the words; its edges are already the page colour. */
 .panelImage { display: block; width: 100%; max-width: 1760px; height: auto; margin: clamp(-190px, -11vw, -60px) auto 0; }
 
+/* A photograph sits under the words with room around it. */
+.panelPhoto { display: block; width: calc(100% - 32px); max-width: 1240px; height: auto; margin: clamp(22px, 4svh, 40px) auto 0; border-radius: 28px; }
+
 /* Two to a row, on the page colour */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7svh, 80px) 0; max-width: 1240px; margin: 0 auto; padding: clamp(30px, 6svh, 70px) 0 clamp(50px, 9svh, 100px); }
 .tile .copy { padding-top: 0; }

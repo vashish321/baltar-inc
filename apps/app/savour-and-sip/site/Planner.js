@@ -20,7 +20,7 @@ export default function Planner({ events, menus }) {
       <label>Which menu?
         <select name="menu"><option>Not sure yet</option>{menus.map((n) => <option key={n}>{n}</option>)}</select>
       </label>
-      <label className={styles.full}><span>How many guests? <output>{guests}{guests === 300 ? ' or more' : ''}</output></span>
+      <label className={styles.wide}><span>How many guests? <output>{guests}{guests === 300 ? ' or more' : ''}</output></span>
         <input type="range" min="10" max="300" step="5" value={guests} onChange={(e) => setGuests(Number(e.target.value))} />
       </label>
       <label>When?
@@ -29,10 +29,10 @@ export default function Planner({ events, menus }) {
       <label>Where?
         <input type="text" name="place" placeholder="Venue or neighbourhood" autoComplete="off" />
       </label>
-      <label className={styles.full}>Anything we should know?
+      <label className={styles.wide}>Anything we should know?
         <textarea name="notes" rows={3} placeholder="Allergies, halal or vegan guests, a theme" />
       </label>
-      <div className={styles.full}>
+      <div className={styles.wide}>
         <button type="submit" className={styles.solid}>Write my email</button>
         <p>This opens your email app with these details filled in. You can also write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </div>

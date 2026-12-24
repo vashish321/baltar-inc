@@ -10,11 +10,12 @@ export const PANELS = [
   {
     id: 'menus',
     brand: 'Savour & Sip',
-    title: 'Pick a menu. Meet its drink.',
-    text: 'Five catering menus for your next event, each with a drink to match.',
-    links: [['See the menus', '/savour-and-sip'], ['Plan an event', '/savour-and-sip#plan']],
-    image: '/home/bar',
-    alt: 'Five cocktails in different glasses, each with its own fruit.',
+    title: 'The art of the shared table.',
+    text: 'Event catering and bar service in Toronto and the GTA.',
+    links: [['Visit Savour & Sip', '/savour-and-sip'], ['Plan an event', '/savour-and-sip#plan']],
+    image: '/home/table',
+    photo: true, // a photograph with its own edges, so it gets rounded corners
+    alt: 'Bread, tomatoes and herbs on a wooden board beside a glass of whisky, under string lights.',
   },
   {
     id: 'engineering',

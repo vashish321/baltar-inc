@@ -34,7 +34,7 @@ export default function HomePage() {
               <Buttons links={p.links} />
             </div>
             {p.live === 'tank' ? <TankViewer /> : (
-              <Picture src={p.image} widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1216} alt={p.alt} priority={i === 0} className={styles.panelImage} />
+              <Picture src={p.image} widths={[1100, 2200]} tall={[600, 1000]} width={2200} height={1216} alt={p.alt} priority={i === 0} className={p.photo ? styles.panelPhoto : styles.panelImage} />
             )}
           </section>
         ))}

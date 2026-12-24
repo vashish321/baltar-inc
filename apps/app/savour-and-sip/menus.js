@@ -1,11 +1,8 @@
-/*
- * Every Savour & Sip menu. `drink` is a drink from that menu, `picture` its file
- * in public/savour-and-sip, and `accent` the colour used beside it.
- */
+/* Every Savour & Sip menu. `drink` is a drink from that menu. Each dish is [name, description]. */
 export const MENUS = [
   {
     id: "flavours-of-the-season", name: "Flavours of the Season", line: "Seasonal cooking built on local ingredients.",
-    drink: "Blackberry bourbon smash", picture: "smash", accent: "#6d1f4a",
+    drink: "Blackberry bourbon smash",
     href: "/savour-and-sip/menu#flavours-of-the-season",
     courses: [
       ["Fresh and Vibrant Salads", [
@@ -51,7 +48,7 @@ export const MENUS = [
   },
   {
     id: "summer-sensation", name: "Summer Sensation", line: "Bold, fresh food for eating outdoors.",
-    drink: "Watermelon mojito", picture: "mojito", accent: "#bf2c3f",
+    drink: "Watermelon mojito",
     href: "/savour-and-sip/menu#summer-sensation",
     courses: [
       ["Appetizers and Grazing Boards", [
@@ -91,7 +88,7 @@ export const MENUS = [
   },
   {
     id: "summer-crave", name: "Summer Crave", line: "Cool, easy to share, and made for warm days.",
-    drink: "Blueberry basil spritz", picture: "spritz", accent: "#40469f",
+    drink: "Blueberry basil spritz",
     href: "/savour-and-sip/menu#summer-crave",
     courses: [
       ["Signature Finger Sandwiches and Wraps", [
@@ -124,7 +121,7 @@ export const MENUS = [
   },
   {
     id: "solstice-luxe", name: "Solstice Luxe", line: "Coastal summer flavours, plated with care.",
-    drink: "Cucumber elderflower sparkler", picture: "sparkler", accent: "#37652c",
+    drink: "Cucumber elderflower sparkler",
     href: "/savour-and-sip/menu#solstice-luxe",
     courses: [
       ["Amuse-Bouche and Starters", [
@@ -162,7 +159,7 @@ export const MENUS = [
   },
   {
     id: "carnival-heat", name: "Carnival Heat", line: "Island cooking, from pepper wings to rum cake.",
-    drink: "Rum punch", picture: "punch", accent: "#ad430b",
+    drink: "Rum punch",
     href: "/savour-and-sip/menu#carnival-heat",
     courses: [
       ["Island Starters and Street Bites", [
