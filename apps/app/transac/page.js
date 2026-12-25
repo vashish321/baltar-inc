@@ -1,60 +1,65 @@
-import { Gabarito } from 'next/font/google';
-import EmailForm from '../components/Own/EmailForm';
-import own from '../components/Own/Own.module.css';
-import OwnShell from '../components/Own/OwnShell';
+import Link from 'next/link';
 import Scrub from '../components/Scrub/Scrub';
 import Picture from '../components/Site/Picture';
+import Shell, { Join, Questions, Row } from './site/Shell';
+import { PRIVACY, SHOPPERS, SHOPS } from './site/questions';
 import styles from './site/Transac.module.css';
 
-const display = Gabarito({ variable: '--display', subsets: ['latin'] });
 const FRAMES = [[600, 600], [1000, 1000]];
-
-const FITS = [
-  ['The till you have', 'We’re designing Transac to work with Clover, Square and Lightspeed.'],
-  ['The printer you have', 'For older tills, the plan is an adapter that picks up the receipt on its way to the printer.'],
-  ['The rewards you have', 'Points from different shops will sit beside the receipts they came from.'],
+const TASKS = [
+  ['Keep my receipts', 'Find any purchase again, by item, shop or date.', '/transac/shoppers'],
+  ['Bring it to my shop', 'Work with the till you have and buy less paper.', '/transac/shops'],
+  ['See how it works', 'What happens between the tap and the receipt.', '/transac/how-it-works'],
+  ['Know it’s private', 'What we collect, and what we never will.', '/transac/security'],
 ];
 
 export default function TransacPage() {
   return (
-    <OwnShell name="Transac" home="/transac" className={`${display.variable} ${styles.page}`} cta={['Get early access', '/transac#start']}
-      links={[['The idea', '/transac#idea'], ['How it works', '/transac#tap']]} about="Digital receipts for Canadian shops, in development.">
-      <Scrub src="/transac/ribbon" count={44} rest={26} size={FRAMES} steps={['All that paper.', 'In your pocket.']}
-        alt="Long paper receipts winding around a phone until every receipt is on its screen.">
-        <div className={styles.hero}>
-          <h1>Digital receipts. No paper.</h1>
-          <p>One tap to pay, and the receipt is on your phone. We’re building it now.</p>
-        </div>
-      </Scrub>
+    <Shell>
+      <div className={styles.green}>
+        <Scrub src="/transac/ribbon" count={44} rest={26} size={FRAMES} steps={['All that paper.', 'In your pocket.']}
+          alt="Long paper receipts winding around a phone until every receipt is on its screen.">
+          <div className={styles.hero}>
+            <h1>Digital receipts for Canadian shops.</h1>
+            <p>One tap to pay, and the receipt is on your phone. We’re building it now.</p>
+          </div>
+        </Scrub>
+      </div>
 
-      <section className={styles.show} id="idea">
+      <section className={styles.tasks} aria-label="What would you like to do?">
+        <ul>{TASKS.map(([title, text, href]) => <li key={href}><Link href={href}>{title}</Link><p>{text}</p></li>)}</ul>
+      </section>
+
+      <section className={`${styles.green} ${styles.show}`}>
         <h2>You don’t need it. Until you do.</h2>
         <p>A return, a warranty, tax time. Receipts go straight in the bin, and the one you want has faded.</p>
         <Picture src="/transac/row" widths={[1100, 2200]} width={2200} height={1030} className={styles.wide} alt="A long row of paper receipts with one lifted out." />
       </section>
 
-      <section className={styles.show} id="tap">
+      <Row title="For shoppers">
+        <p>Every receipt in one place, with the items, the tax and how you paid. Search it like your messages. You won’t need to give an email address to get one.</p>
+        <Link href="/transac/shoppers">Transac for shoppers</Link>
+      </Row>
+      <Row title="For shops">
+        <p>Less paper to buy, fewer lost receipts at the returns counter, and an end-of-day summary that shows sales, tax and payments side by side.</p>
+        <Link href="/transac/shops">Transac for shops</Link>
+      </Row>
+
+      <section className={`${styles.green} ${styles.show}`}>
         <h2>Tap once. Done.</h2>
         <p>The plan is one tap for the payment and the receipt. If a till can’t do that, a QR code is the backup.</p>
         <Picture src="/transac/tap" widths={[750, 1500]} width={1500} height={1260} sizes="(max-width: 900px) 100vw, 900px" className={styles.pair} alt="A phone showing a saved receipt beside a card terminal that says tap to pay." />
       </section>
 
-      <section className={own.wrap}>
-        <h2>Made for the shop you already run.</h2>
-        <ul className={own.grid}>{FITS.map(([n, l]) => <li key={n}><h3>{n}</h3><p>{l}</p></li>)}</ul>
-      </section>
-
-      <section className={own.wrap} id="start">
-        <h2>Get early access.</h2>
-        <p>Transac isn’t out yet. Tell us about your shop, and we’ll let you know when it’s ready.</p>
-        <EmailForm business="Transac" fields={[
-          { name: 'kind', label: 'What do you sell?', short: 'Business', options: ['Food and drink', 'Clothing and gifts', 'Groceries', 'Health and beauty', 'Something else'] },
-          { name: 'places', label: 'How many locations?', short: 'Locations', options: ['One', 'Two to five', 'Six or more'] },
-          { name: 'till', label: 'Which till do you use?', short: 'Till', options: ['Clover', 'Square', 'Lightspeed', 'An older till', 'Not sure'] },
-          { name: 'count', label: 'Receipts in a month, roughly?', short: 'Receipts a month', placeholder: '500' },
-          { name: 'notes', label: 'Anything else?', short: 'Notes', long: true, placeholder: 'What happens to your receipts today?' },
-        ]} />
-      </section>
-    </OwnShell>
+      <Row title="Private by design">
+        <p>A receipt can say a lot about you. We never see your full card number, a shop never sees what you bought elsewhere, and what you buy isn’t for sale.</p>
+        <Link href="/transac/security">Security and privacy</Link>
+      </Row>
+      <Row title="Common questions">
+        <Questions items={[SHOPPERS[0], SHOPPERS[2], SHOPS[0], PRIVACY[0]]} />
+        <Link href="/transac/help">All questions</Link>
+      </Row>
+      <Join />
+    </Shell>
   );
 }

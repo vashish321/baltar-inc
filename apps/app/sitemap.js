@@ -26,6 +26,13 @@ const PAGES = [
   '/toronto-media-inc/past-work',
   '/toronto-media-inc/services',
   '/transac',
+  '/transac/about',
+  '/transac/early-access',
+  '/transac/help',
+  '/transac/how-it-works',
+  '/transac/security',
+  '/transac/shoppers',
+  '/transac/shops',
   '/vr',
 ];
 

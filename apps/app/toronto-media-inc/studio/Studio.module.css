@@ -1,8 +1,8 @@
 /* The made-to-measure 3D demonstration */
 .demo { margin-top: clamp(32px, 6svh, 56px); }
 .stage { position: relative; height: min(78svh, 780px); min-height: 440px; overflow: hidden; border-radius: var(--round, 14px); background: #e4e3df; }
-.poster { object-fit: cover; }
-.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 300ms ease; }
+.poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 600ms ease; }
 .canvas:active { cursor: grabbing; }
 .canvasOn { opacity: 1; }
 .view { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 100px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }

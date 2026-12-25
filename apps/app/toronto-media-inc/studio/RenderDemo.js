@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import styles from './Studio.module.css';
 
 const FINISH_OPTIONS = [
@@ -14,6 +13,25 @@ const SLIDERS = [
   ['d', 'Depth', 25, 60],
 ];
 
+// Setting up 3D takes long enough to be felt mid-scroll, so it waits until the
+// page is still, or until someone touches the demo.
+function untilStill(box) {
+  return new Promise((resolve) => {
+    let timer = setTimeout(done, 200);
+    const again = () => { clearTimeout(timer); timer = setTimeout(done, 200); };
+    function done() {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', again);
+      box.removeEventListener('pointerdown', done);
+      box.removeEventListener('keydown', done);
+      resolve();
+    }
+    window.addEventListener('scroll', again, { passive: true });
+    box.addEventListener('pointerdown', done);
+    box.addEventListener('keydown', done);
+  });
+}
+
 export default function RenderDemo() {
   const stage = useRef(null);
   const canvas = useRef(null);
@@ -22,8 +40,9 @@ export default function RenderDemo() {
   const [dims, setDims] = useState({ w: 180, h: 150, d: 38 });
   const [finish, setFinish] = useState('oak');
   const [finished, setFinished] = useState(true);
-  const latest = useRef({ dims, finish });
-  latest.current = { dims, finish };
+  const latest = useRef(null);
+  latest.current = { dims, finish, finished };
+  const touched = useRef(false);
 
   useEffect(() => {
     const el = stage.current;
@@ -33,16 +52,17 @@ export default function RenderDemo() {
 
     async function start() {
       const [{ createStudio }, { createCabinet }] = await Promise.all([import('./scene'), import('./cabinet')]);
+      if (!touched.current) await untilStill(el.parentElement);
       if (gone) return;
       let studio;
       try {
-        studio = createStudio(canvas.current, { wall: '#e4e3df', floor: '#dbdad5' });
+        studio = createStudio(canvas.current, { wall: '#e4e3df', floor: '#dbdad5', onSettled: () => setReady(true) });
       } catch {
         return; // No WebGL: the still picture stays in place.
       }
       const cabinet = createCabinet(studio.scene);
       let angle = 0.42;
-      let reveal = 0;
+      let reveal = latest.current.finished ? 1 : 0; // starts finished, like the still picture it takes over from
       let raf = 0;
 
       const aim = () => {
@@ -92,9 +112,11 @@ export default function RenderDemo() {
       build();
       ro.observe(el);
 
+      const use = () => { studio.hurry(); setReady(true); };
       let grab = null;
       const c = canvas.current;
       const down = (e) => {
+        use();
         grab = { x: e.clientX, angle };
         c.setPointerCapture(e.pointerId);
       };
@@ -109,12 +131,11 @@ export default function RenderDemo() {
       c.addEventListener('pointerup', up);
       c.addEventListener('pointercancel', up);
 
-      const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? studio.resume() : studio.pause()));
+      const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? studio.resume() : studio.pause()), { rootMargin: '100% 0px' });
       seen.observe(el);
 
-      api.current = { build, sweep, studio };
-      setReady(true);
-      sweep(1);
+      api.current = { build, sweep, use };
+      if (touched.current) use();
 
       cleanup = () => {
         cancelAnimationFrame(raf);
@@ -138,7 +159,7 @@ export default function RenderDemo() {
           start();
         }
       },
-      { threshold: 0.25 }
+      { rootMargin: '100% 0px' } // get ready a screen early, behind the still picture
     );
     near.observe(el);
     return () => {
@@ -149,18 +170,26 @@ export default function RenderDemo() {
   }, []);
 
   useEffect(() => {
-    api.current?.build();
+    if (dims.w !== 180 || dims.h !== 150 || dims.d !== 38 || finish !== 'oak') touched.current = true;
+    if (!api.current) return;
+    api.current.build();
+    api.current.use();
   }, [dims, finish]);
 
   const toggle = (next) => {
+    touched.current = true;
     setFinished(next);
+    api.current?.use();
     api.current?.sweep(next ? 1 : 0);
   };
 
   return (
     <div className={styles.demo}>
       <div className={styles.stage} ref={stage}>
-        <Image src="/toronto-media/cabinet.webp" alt="A made-to-measure oak wall unit, drawn in 3D from its width, height and depth" fill sizes="100vw" className={styles.poster} />
+        <picture>
+          <source media="(max-width: 600px)" srcSet="/toronto-media/cabinet-phone.webp" />
+          <img src="/toronto-media/cabinet.webp" alt="A made-to-measure oak wall unit, drawn in 3D from its width, height and depth" loading="lazy" className={styles.poster} />
+        </picture>
         <canvas ref={canvas} className={`${styles.canvas} ${ready ? styles.canvasOn : ''}`} aria-hidden="true" />
         <div className={styles.view} role="group" aria-label="View">
           <button type="button" aria-pressed={!finished} onClick={() => toggle(false)}>Drawing</button>

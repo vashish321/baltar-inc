@@ -4,9 +4,12 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 /*
  * A small still-life renderer. While something moves it draws one plain frame.
  * Once the scene is still, it averages many frames, each lit from a slightly
- * different place, which gives soft shadows without a heavy engine.
+ * different place, which gives soft shadows without a heavy engine. That work
+ * happens out of sight and the result fades in, so the shadows never flicker.
  */
 const SETTLED_FRAMES = 72;
+const FADE = 420; // milliseconds from the plain frame to the soft one
+const PAUSE = 140; // how long the scene and the page must be still first
 
 function seeded(seed) {
   let s = seed;
@@ -43,7 +46,7 @@ export function woodTexture(base, dark, seed = 7) {
   return t;
 }
 
-export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov = 28, maxRatio = 2 } = {}) {
+export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov = 28, maxRatio = 2, onSettled } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -97,6 +100,7 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
   scene.add(new THREE.HemisphereLight('#ffffff', '#b9a993', 0.55));
 
   const frame = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
+  const held = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 }); // the plain frame on show
   const sum = new THREE.WebGLRenderTarget(2, 2, { type: THREE.FloatType, depthBuffer: false });
   renderer.getContext().getExtension('EXT_float_blend');
 
@@ -114,13 +118,13 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
   );
   const show = new FullScreenQuad(
     new THREE.ShaderMaterial({
-      uniforms: { t: { value: sum.texture } },
+      uniforms: { t: { value: sum.texture }, plain: { value: held.texture }, k: { value: 0 } },
       vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
-      fragmentShader: `uniform sampler2D t; varying vec2 v;
+      fragmentShader: `uniform sampler2D t, plain; uniform float k; varying vec2 v;
         vec3 film(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
         void main(){
           vec4 s=texture2D(t,v);
-          vec3 c=film(s.rgb/max(s.a,1.)*.86);
+          vec3 c=film(mix(texture2D(plain,v).rgb,s.rgb/max(s.a,1.),k)*.86);
           c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
           float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
           gl_FragColor=vec4(c+(d-.5)/255.,1.);
@@ -130,13 +134,18 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
     })
   );
 
-  let n = 0;
+  let n = 0; // frames averaged so far
+  let moved = true; // the plain frame is out of date
+  let since = performance.now(); // when the scene or the page last moved
+  let waiting = true; // the first frame is the slow one, so it waits for the page to stop
+  let fade = 0;
   let raf = 0;
   let live = true;
   let rand = seeded(11);
 
   function placeLights(i) {
-    if (i === 0) {
+    key.shadow.radius = dome.shadow.radius = i < 0 ? 7 : 1;
+    if (i < 0) {
       key.position.set(-3.4, 5.2, 4.2);
       dome.position.set(1.5, 7, 3);
       return;
@@ -148,45 +157,78 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
     dome.position.set(Math.cos(a) * rad * 8, y * 8, Math.abs(Math.sin(a)) * rad * 8);
   }
 
-  function step() {
-    raf = 0;
-    if (!live) return;
-    placeLights(n);
-    const { width, height } = frame;
-    if (n) camera.setViewOffset(width, height, rand() - 0.5, rand() - 0.5, width, height);
-    else camera.clearViewOffset();
-    renderer.setRenderTarget(frame);
-    renderer.render(scene, camera);
-    renderer.setRenderTarget(sum);
-    renderer.autoClear = n === 0;
-    if (n === 0) {
-      renderer.setClearColor(0x000000, 0);
-      renderer.clear();
-    }
-    renderer.autoClear = false;
-    add.render(renderer);
-    renderer.autoClear = true;
+  const queue = () => { if (!raf && live) raf = requestAnimationFrame(step); };
+
+  function present(k) {
+    show.material.uniforms.k.value = k;
     renderer.setRenderTarget(null);
     show.render(renderer);
-    n += 1;
-    if (n < SETTLED_FRAMES) raf = requestAnimationFrame(step);
   }
+
+  function step(now) {
+    raf = 0;
+    if (!live) return;
+    if (waiting && now - since < PAUSE) { queue(); return; }
+    waiting = false;
+    if (moved) {
+      moved = false;
+      n = 0;
+      fade = 0;
+      since = now;
+      rand = seeded(11);
+      placeLights(-1);
+      camera.clearViewOffset();
+      renderer.setRenderTarget(held);
+      renderer.render(scene, camera);
+      present(0);
+      queue();
+      return;
+    }
+    if (n < SETTLED_FRAMES) {
+      queue();
+      if (now - since < PAUSE) return;
+      placeLights(n);
+      const { width, height } = frame;
+      camera.setViewOffset(width, height, rand() - 0.5, rand() - 0.5, width, height);
+      renderer.setRenderTarget(frame);
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(sum);
+      if (n === 0) {
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear();
+      }
+      renderer.autoClear = false;
+      add.render(renderer);
+      renderer.autoClear = true;
+      n += 1;
+      return;
+    }
+    fade = fade || now;
+    const t = Math.min(1, (now - fade) / FADE);
+    present(t * t * (3 - 2 * t));
+    if (t < 1) queue();
+    else onSettled?.();
+  }
+
+  // Leave the page all the time it needs while it scrolls.
+  const onScroll = () => { since = performance.now(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   return {
     THREE,
     scene,
     camera,
     sheetMat,
-    /** Call after any change. Starts the picture again from one plain frame. */
+    /** Call after any change. Shows one plain frame, then the soft picture once things are still. */
     invalidate() {
-      n = 0;
-      rand = seeded(11);
-      if (!raf && live) raf = requestAnimationFrame(step);
+      moved = true;
+      queue();
     },
     resize(w, h) {
       const ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
+      held.setSize(Math.round(w * ratio), Math.round(h * ratio));
       frame.setSize(Math.round(w * ratio), Math.round(h * ratio));
       sum.setSize(Math.round(w * ratio), Math.round(h * ratio));
       camera.aspect = w / h;
@@ -200,11 +242,15 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
     resume() {
       if (live) return;
       live = true;
-      this.invalidate();
+      if (moved || n < SETTLED_FRAMES || show.material.uniforms.k.value < 1) queue();
     },
-    settled: () => n >= SETTLED_FRAMES,
+    /** Someone is using it: don't wait for the page to stop scrolling. */
+    hurry() { waiting = false; },
+    settled: () => show.material.uniforms.k.value === 1,
     dispose() {
       this.pause();
+      window.removeEventListener('scroll', onScroll);
+      held.dispose();
       frame.dispose();
       sum.dispose();
       renderer.dispose();

@@ -14,6 +14,7 @@ export default function LayoutClient({ children }) {
     pathname.startsWith('/baltar-engineering') ||
     pathname.startsWith('/savour-and-sip') ||
     pathname === '/transac' ||
+    pathname.startsWith('/transac/') ||
     pathname === '/savour-and-sip-coming-soon' ||
     pathname.startsWith('/vr') ||
     pathname.startsWith('/le-mode-co') ||

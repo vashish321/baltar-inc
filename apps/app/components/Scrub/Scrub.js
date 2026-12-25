@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { createFrames, followScroll } from './play';
 import styles from './Scrub.module.css';
 
 /*
@@ -17,45 +18,26 @@ export default function Scrub({ src, count, rest, size, alt, steps, children }) 
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const box = root.current, sheet = canvas.current, ctx = sheet.getContext('2d');
-    const width = sheet.clientWidth * Math.min(window.devicePixelRatio, 2) > size[0][0] * 1.2 ? size[1] : size[0];
-    [sheet.width, sheet.height] = width;
-    const frames = [], lines = box.querySelectorAll('[data-line]');
-    let queued = 0, shown = -1, stopped = false;
+    const box = root.current, sheet = canvas.current, ctx = sheet.getContext('2d'), stage = box.firstElementChild;
+    const [w, h] = sheet.clientWidth * Math.min(window.devicePixelRatio, 2) > size[0][0] * 1.2 ? size[1] : size[0];
+    [sheet.width, sheet.height] = [w, h];
+    const lines = box.querySelectorAll('[data-line]');
+    let shown = -1, said = 0, scroll;
 
-    const draw = () => {
-      queued = 0;
-      const { top, height } = box.getBoundingClientRect();
-      const t = Math.min(1, Math.max(0, -top / (height - window.innerHeight)));
+    const paint = (t) => {
       const line = Math.min(lines.length - 1, Math.floor(t * lines.length));
-      lines.forEach((el, i) => { el.dataset.on = i === line; });
+      if (line !== said) { said = line; lines.forEach((el, i) => { el.dataset.on = i === line; }); }
       // The picture finishes a little early, so the last line has it standing still.
-      const want = Math.round(Math.min(1, t / 0.88) * (count - 1));
-      let best = -1;
-      for (let i = 0; i < count; i += 1) if (frames[i] && (best < 0 || Math.abs(i - want) < Math.abs(best - want))) best = i;
-      if (best < 0 || best === shown) return;
-      shown = best;
-      ctx.clearRect(0, 0, sheet.width, sheet.height);
-      ctx.drawImage(frames[best], 0, 0, sheet.width, sheet.height);
+      const next = frames.nearest(Math.round(Math.min(1, t / 0.88) * (count - 1)));
+      if (!next || next.i === shown) return;
+      shown = next.i;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(next.picture, 0, 0, w, h);
       sheet.dataset.ready = 'true';
     };
-    const queue = () => { if (!queued) queued = requestAnimationFrame(draw); };
-
-    // Every eighth frame first, then the ones between, so scrolling works before they all arrive.
-    const order = [];
-    for (const gap of [8, 4, 2, 1]) for (let i = 0; i < count; i += gap) if (!order.includes(i)) order.push(i);
-    const load = async () => {
-      while (order.length && !stopped) {
-        const i = order.shift(), img = new Image();
-        img.src = file(src, width[0], i);
-        try { await img.decode(); frames[i] = img; queue(); } catch { /* the nearest frame stands in */ }
-      }
-    };
-    for (let n = 0; n < 4; n += 1) load();
-
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    return () => { stopped = true; cancelAnimationFrame(queued); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+    const frames = createFrames({ count, url: (i) => file(src, w, i), ready: () => scroll?.wake() });
+    scroll = followScroll(box, stage, { paint });
+    return () => { scroll.stop(); frames.stop(); };
   }, [src, count, size]);
 
   const big = size[1];
