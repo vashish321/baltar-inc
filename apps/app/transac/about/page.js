@@ -15,6 +15,8 @@ const PROGRESS = [
   ['Sample sales from Clover and Stripe test accounts', 'Working in tests'],
   ['End-of-day summary for shops', 'Working in tests'],
   ['One tap for payment and receipt', 'In design'],
+  ['Copy in your phone’s wallet', 'In design'],
+  ['Customer profile, app and web sign-in', 'In design'],
   ['Square and Lightspeed', 'Planned'],
   ['Adapter for older tills', 'Planned'],
   ['First shops', 'Not started'],

@@ -53,7 +53,7 @@ export default function ShopsPage() {
         </table>
       </section>
       <Row title="At the returns counter">
-        <p>Customers who kept the receipt can show it on their phone, so your staff see what was bought, when and for how much. Your return policy stays yours.</p>
+        <p>Customers with a profile can bring the receipt up on their phone, so your staff see what was bought, when and for how much. Your return policy stays yours.</p>
       </Row>
       <Row title="For your records">
         <p>The Canada Revenue Agency accepts records kept electronically, as long as they stay readable. Businesses generally keep them for six years from the end of the tax year. We’re designing Transac receipts to carry the details those records need.</p>

@@ -7,15 +7,15 @@ import styles from '../site/Transac.module.css';
 export const metadata = pageMeta({
   title: 'How Digital Receipts Work | Transac',
   absolute: true,
-  description: 'How Transac is being built to put a receipt on your phone with one tap, what happens at the till, and what happens when something goes wrong.',
+  description: 'How Transac is being built to put a receipt in your wallet and on your profile with one tap, what happens at the till, and what happens when something goes wrong.',
   path: '/transac/how-it-works',
 });
 
 const STEPS = [
-  ['The shop rings up the sale', 'On its own till, as it does today. Nobody has to learn a new one.'],
-  ['You tap to pay', 'With your card or phone, on the shop’s own terminal. Transac doesn’t touch the money.'],
-  ['The receipt opens on your phone', 'With the items, the tax and the total. There’s no form to fill in.'],
-  ['Keep it, or don’t', 'Save it to find later, or close it and walk away.'],
+  ['Set up your profile once', 'Sign up and choose the cards you pay with. You won’t have to do it again at the till.'],
+  ['Tap to pay', 'With your card or phone, on the shop’s own terminal. Transac doesn’t touch the money.'],
+  ['The same tap files the receipt', 'A copy goes to your phone’s digital wallet, and the full receipt goes to your profile.'],
+  ['Find it anywhere', 'Open the app or sign in on the web. Every receipt is there, with the items, the tax and the total.'],
 ];
 
 export default function HowItWorksPage() {
@@ -27,7 +27,7 @@ export default function HowItWorksPage() {
       </section>
       <section className={`${styles.green} ${styles.show}`}>
         <h2>Tap first. QR as backup.</h2>
-        <p>Not every till can pass a receipt along with a tap. Those show a code on screen instead, and any phone camera can open it.</p>
+        <p>Not every till can pass a receipt along with a tap, and not everyone will have a profile. The till can show a code instead, and any phone camera can open it.</p>
         <Picture src="/transac/tap" widths={[750, 1500]} width={1500} height={1260} sizes="(max-width: 900px) 100vw, 900px" className={styles.pair} alt="A phone showing a saved receipt beside a card terminal that says tap to pay." />
       </section>
       <Row title="What’s on the receipt">
@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
         </dl>
       </Row>
       <Row title="How much of this exists">
-        <p>We have a test version. It takes a sample sale from a Clover test account or a Stripe test reader and opens the receipt on a phone from a code. The single tap is still being designed, and no shop is using Transac yet.</p>
+        <p>We have a test version. It takes a sample sale from a Clover test account or a Stripe test reader and opens the receipt on a phone from a code. The single tap, the wallet copy and the customer app are still being designed, and no shop is using Transac yet.</p>
         <Link href="/transac/about#progress">See our progress</Link>
       </Row>
       <Join />

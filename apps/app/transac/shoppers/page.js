@@ -8,7 +8,7 @@ import styles from '../site/Transac.module.css';
 export const metadata = pageMeta({
   title: 'Keep Every Receipt on Your Phone | Transac',
   absolute: true,
-  description: 'See how Transac will keep your receipts searchable for returns, warranties and taxes, without asking for your email address at the till.',
+  description: 'See how Transac will keep your receipts searchable for returns, warranties and taxes, in your phone’s wallet, in an app and on the web.',
   path: '/transac/shoppers',
 });
 
@@ -28,6 +28,13 @@ export default function ShoppersPage() {
         <h2>The one you want is in there somewhere.</h2>
         <Picture src="/transac/row" widths={[1100, 2200]} width={2200} height={1030} className={styles.wide} alt="A long row of paper receipts with one lifted out." />
       </section>
+      <Row title="Where your receipts live">
+        <dl className={styles.pairs}>
+          <div><dt>Your phone’s wallet</dt><dd>A copy lands there when you tap to pay.</dd></div>
+          <div><dt>The app</dt><dd>Your profile, with every receipt from every shop that uses Transac.</dd></div>
+          <div><dt>The web</dt><dd>Sign in from any computer and see the same receipts.</dd></div>
+        </dl>
+      </Row>
       <Row title="What it’s for">
         <dl className={styles.pairs}>
           <div><dt>Returns</dt><dd>Show the receipt at the counter from your phone.</dd></div>
@@ -37,7 +44,7 @@ export default function ShoppersPage() {
         </dl>
       </Row>
       <Row title="What you won’t have to do">
-        <p>Spell your email address at the till. Sign up to get one receipt. Agree to marketing. If you want your receipts kept together you’ll make an account, and you’ll be able to delete it.</p>
+        <p>Spell your email address at the till, scan something every time, or agree to marketing. You set up a profile once, and after that you just pay. No profile? You can still take a receipt from a code, or on paper.</p>
       </Row>
       <Row title="Questions shoppers ask"><Questions items={SHOPPERS} /></Row>
       <Join title="Want it where you shop?">Tell us which shop, and we’ll let you know when Transac is ready.</Join>

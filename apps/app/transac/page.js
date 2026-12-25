@@ -21,7 +21,7 @@ export default function TransacPage() {
           alt="Long paper receipts winding around a phone until every receipt is on its screen.">
           <div className={styles.hero}>
             <h1>Digital receipts for Canadian shops.</h1>
-            <p>One tap to pay, and the receipt is on your phone. We’re building it now.</p>
+            <p>One tap to pay, and the receipt is in your wallet. We’re building it now.</p>
           </div>
         </Scrub>
       </div>
@@ -37,7 +37,7 @@ export default function TransacPage() {
       </section>
 
       <Row title="For shoppers">
-        <p>Every receipt in one place, with the items, the tax and how you paid. Search it like your messages. You won’t need to give an email address to get one.</p>
+        <p>Every receipt in one place, with the items, the tax and how you paid. Search it like your messages. It’s all on your profile, in the app or on the web.</p>
         <Link href="/transac/shoppers">Transac for shoppers</Link>
       </Row>
       <Row title="For shops">
@@ -47,7 +47,7 @@ export default function TransacPage() {
 
       <section className={`${styles.green} ${styles.show}`}>
         <h2>Tap once. Done.</h2>
-        <p>The plan is one tap for the payment and the receipt. If a till can’t do that, a QR code is the backup.</p>
+        <p>The tap that pays also puts the receipt in your phone’s wallet and on your Transac profile. If a till can’t do that, a QR code is the backup.</p>
         <Picture src="/transac/tap" widths={[750, 1500]} width={1500} height={1260} sizes="(max-width: 900px) 100vw, 900px" className={styles.pair} alt="A phone showing a saved receipt beside a card terminal that says tap to pay." />
       </section>
 
@@ -56,7 +56,7 @@ export default function TransacPage() {
         <Link href="/transac/security">Security and privacy</Link>
       </Row>
       <Row title="Common questions">
-        <Questions items={[SHOPPERS[0], SHOPPERS[2], SHOPS[0], PRIVACY[0]]} />
+        <Questions items={[SHOPPERS[1], SHOPPERS[2], SHOPS[0], PRIVACY[0]]} />
         <Link href="/transac/help">All questions</Link>
       </Row>
       <Join />
