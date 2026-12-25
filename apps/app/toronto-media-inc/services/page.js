@@ -1,14 +1,18 @@
 import own from '../../components/Own/Own.module.css';
+import styles from '../site/Media.module.css';
 import { EXTRAS, PACKAGES, QUESTIONS, SERVICES } from '../site/content';
 import Shell, { ProjectForm } from '../site/Shell';
 
 export default function ServicesPage() {
   return (
     <Shell>
-      <header className={own.title}>
-        <h1>Web design and SEO services in Toronto.</h1>
-        <p>Take one, or put a few together. Prices are in Canadian dollars, before HST. You approve a written quote before we start.</p>
-      </header>
+      <div className={styles.headed}>
+        <header className={own.title}>
+          <h1>Web design and SEO services in Toronto.</h1>
+          <p>Take one, or put a few together. Prices are in Canadian dollars, before HST. You approve a written quote before we start.</p>
+        </header>
+        <img src="/toronto-media/laptop/900/29.webp" srcSet="/toronto-media/laptop/900/29.webp 900w, /toronto-media/laptop/1440/29.webp 1440w" sizes="(max-width: 900px) 120vw, 700px" width={1440} height={1008} alt="A laptop with the Savour & Sip website on its screen." />
+      </div>
       <section className={own.wrap}>
         <ul className={own.rows}>
           {SERVICES.map(([name, line, price, points]) => (

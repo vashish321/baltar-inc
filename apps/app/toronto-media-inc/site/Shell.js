@@ -1,15 +1,16 @@
-import { Funnel_Display } from 'next/font/google';
+import { Gilda_Display, Instrument_Sans } from 'next/font/google';
 import EmailForm from '../../components/Own/EmailForm';
 import OwnShell from '../../components/Own/OwnShell';
 import { SERVICES } from './content';
 
-const display = Funnel_Display({ variable: '--display', subsets: ['latin'] });
+const display = Instrument_Sans({ variable: '--display', subsets: ['latin'] });
+const serif = Gilda_Display({ variable: '--serif', weight: '400', subsets: ['latin'], preload: false });
 const HOME = '/toronto-media-inc';
-const COLOURS = { '--ground': '#eef2fc', '--ink': '#111a3d', '--soft': '#515b80', '--line': '#ccd5ee', '--blue': '#2543d6', '--deep': '#111a3d' };
+const COLOURS = { '--ground': '#f5f5f3', '--ink': '#111112', '--soft': '#5d5d61', '--line': '#d9d9d6', '--blue': '#111112', '--press': '#45454a', '--deep': '#111112', '--weight': 500, '--track': '-0.038em', '--round': '4px' };
 
 export default function Shell({ children, ground }) {
   return (
-    <OwnShell name="Toronto Media" home={HOME} className={display.variable} colours={ground ? { ...COLOURS, '--ground': ground } : COLOURS} cta={['Start a project', `${HOME}#start`]}
+    <OwnShell name="Toronto Media" home={HOME} className={`${display.variable} ${serif.variable}`} colours={ground ? { ...COLOURS, '--ground': ground } : COLOURS} cta={['Start a project', `${HOME}#start`]}
       links={[['Work', `${HOME}/past-work`], ['Services', `${HOME}/services`], ['AI', `${HOME}/ai-ready`], ['Blog', `${HOME}/blog`]]}
       about="Web design and development in Toronto and the GTA.">
       {children}

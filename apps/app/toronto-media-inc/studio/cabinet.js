@@ -30,7 +30,7 @@ export function createCabinet(scene) {
   const props = ['#8c3b2a', '#e8e1d3', '#31453f', '#c98a3c', '#22304a'].map(
     (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, clippingPlanes: [reveal], clipShadows: true })
   );
-  const ink = new THREE.LineBasicMaterial({ color: '#1b2a4a', clippingPlanes: [remain] });
+  const ink = new THREE.LineBasicMaterial({ color: '#3a3a3d', clippingPlanes: [remain] });
 
   let size = { w: 1.8, h: 1.5, d: 0.38 };
 

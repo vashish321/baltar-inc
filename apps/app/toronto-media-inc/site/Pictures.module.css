@@ -1,14 +1,6 @@
 .sorter { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 5vw, 72px); margin-top: clamp(48px, 8svh, 84px); text-align: center; }
 .sorter b { display: block; margin-top: 20px; font-weight: 600; }
 .sheets { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(5px, 0.8vw, 11px); }
-.sheets i { aspect-ratio: 3 / 4; border-radius: 3px; background: linear-gradient(#2543d6, #2543d6) 22% 20% / 50% 7% no-repeat, linear-gradient(#b9c5ec, #b9c5ec) 40% 42% / 66% 4% no-repeat, linear-gradient(#b9c5ec, #b9c5ec) 40% 56% / 66% 4% no-repeat, linear-gradient(#b9c5ec, #b9c5ec) 26% 70% / 44% 4% no-repeat, #fff; transition: transform 1500ms cubic-bezier(0.22, 1, 0.36, 1) var(--d); }
+.sheets i { aspect-ratio: 3 / 4; border-radius: 3px; background: linear-gradient(#111112, #111112) 22% 20% / 50% 7% no-repeat, linear-gradient(#c4c4c0, #c4c4c0) 40% 42% / 66% 4% no-repeat, linear-gradient(#c4c4c0, #c4c4c0) 40% 56% / 66% 4% no-repeat, linear-gradient(#c4c4c0, #c4c4c0) 26% 70% / 44% 4% no-repeat, #fff; transition: transform 1500ms cubic-bezier(0.22, 1, 0.36, 1) var(--d); }
 .sorter[data-play='wait'] i { transform: translate(var(--x), var(--y)) rotate(var(--a)); transition: none; }
-.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 3vw, 44px); margin-top: clamp(36px, 6svh, 64px); }
-.board svg { width: 100%; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.board svg:last-child { stroke: var(--blue); }
-.board[data-play='wait'] :is(path, circle) { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: butt; }
-.board[data-play='go'] :is(path, circle) { stroke-dasharray: 1; animation: draw 1300ms cubic-bezier(0.5, 0, 0.2, 1) both; }
-.board[data-play='go'] svg:nth-child(2) * { animation-delay: 500ms; }
-.board[data-play='go'] svg:nth-child(3) * { animation-delay: 1000ms; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (max-width: 680px) { .sorter { grid-template-columns: 1fr 1fr; gap: 36px 44px; } .board { grid-template-columns: 1fr; padding: 0 40px; } }
+@media (max-width: 680px) { .sorter { grid-template-columns: 1fr 1fr; gap: 36px 44px; } }

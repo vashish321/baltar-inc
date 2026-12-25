@@ -16,15 +16,3 @@ export function Sorter() {
     </SeenOnce>
   );
 }
-
-/* Someone lost, the route they took, and the page that fixes it. */
-export function Storyboard() {
-  const p = { pathLength: 1 };
-  return (
-    <SeenOnce className={styles.board} aria-hidden="true">
-      <svg viewBox="0 0 360 250"><path {...p} d="M70 215c0-46 18-66 48-66s48 20 48 66" /><circle {...p} cx="118" cy="112" r="27" /><path {...p} d="M190 60h130v94H190zM190 80h130M206 100h60M206 116h84M206 132h40" /><path {...p} d="M108 62c-8-20 24-24 20-6-2 10-11 9-11 20M117 84v1" /></svg>
-      <svg viewBox="0 0 360 250"><path {...p} d="M40 200c40 0 34-60 74-60s26 60 66 60 32-104 72-104h36" /><path {...p} d="M276 82l18 14-18 14" /><circle {...p} cx="40" cy="200" r="8" /><path {...p} d="M102 104l24 24M126 104l-24 24" /><path {...p} d="M170 160l24 24M194 160l-24 24" /><path {...p} d="M304 60v70" /></svg>
-      <svg viewBox="0 0 360 250"><path {...p} d="M60 46h240v158H60zM60 72h240" /><path {...p} d="M84 98h90M84 118h70" /><path {...p} d="M84 146h84v34H84z" /><circle {...p} cx="236" cy="136" r="34" /><path {...p} d="M220 136l12 12 22-25" /></svg>
-    </SeenOnce>
-  );
-}

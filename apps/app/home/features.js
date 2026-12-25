@@ -28,11 +28,11 @@ export const PANELS = [
   {
     id: 'web-design',
     brand: 'Toronto Media',
-    title: 'Type the size. See the piece.',
-    text: 'How measurements become a 3D model customers can look at before anything is built.',
-    links: [['Read the story', '/toronto-media-inc/blog/measurements-to-3d-model'], ['Web design', '/toronto-media-inc']],
-    image: '/home/cabinet',
-    alt: 'A wall unit that is a blue line drawing on the left and finished oak on the right.',
+    title: 'Web design, made in Toronto.',
+    text: 'Custom websites and online stores, from $950.',
+    links: [['Visit Toronto Media', '/toronto-media-inc'], ['See the work', '/toronto-media-inc/past-work']],
+    image: '/home/phones',
+    alt: 'Two phones side by side, one showing the Transac website and one showing Savour & Sip.',
   },
 ];
 

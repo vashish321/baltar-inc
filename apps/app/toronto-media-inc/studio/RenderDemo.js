@@ -36,7 +36,7 @@ export default function RenderDemo() {
       if (gone) return;
       let studio;
       try {
-        studio = createStudio(canvas.current, { wall: '#d6dff6', floor: '#c9d4f0' });
+        studio = createStudio(canvas.current, { wall: '#e4e3df', floor: '#dbdad5' });
       } catch {
         return; // No WebGL: the still picture stays in place.
       }

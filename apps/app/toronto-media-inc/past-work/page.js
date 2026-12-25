@@ -1,16 +1,18 @@
 import Link from 'next/link';
 import own from '../../components/Own/Own.module.css';
 import RenderDemo from '../studio/RenderDemo';
-import { Sorter, Storyboard } from '../site/Pictures';
+import { Sorter } from '../site/Pictures';
 import Shell from '../site/Shell';
+import Work from '../site/Work';
 
 export default function PastWorkPage() {
   return (
     <Shell>
       <header className={own.title}>
         <h1>Web design projects.</h1>
-        <p>Three clients, and three different problems.</p>
+        <p>Three of our own, then three clients.</p>
       </header>
+      <Work />
       <section className={own.wrap}>
         <h2>Pionare Enterprises Limited</h2>
         <p>Customers found it hard to picture a made-to-measure product. We redeveloped the website, then built an augmented reality app that shows their own home with the products they choose, and software that turns measurements into a full 3D model.</p>
@@ -25,7 +27,6 @@ export default function PastWorkPage() {
       <section className={own.wrap}>
         <h2>U of T Leslie Dan Faculty of Pharmacy</h2>
         <p>Students, researchers and industry partners all share one website. Before any design work, we ran focus groups with them, mapped where they got stuck, and storyboarded better routes through it.</p>
-        <Storyboard />
         <p><Link href="/toronto-media-inc#start" className={own.solid}>Start a project</Link></p>
         <p><Link href="/toronto-media-inc/partners" className={own.link}>See who we work with</Link></p>
       </section>
