@@ -49,6 +49,7 @@ export default function TorontoMediaIncPage() {
 
       <section className={own.wrap}>
         <h2>Now picture yours.</h2>
+        <p>Three designs we made up. Type your name to put it on them.</p>
         <YourName />
       </section>
 

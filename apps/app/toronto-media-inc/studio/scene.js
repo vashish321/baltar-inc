@@ -93,7 +93,7 @@ export function createStudio(canvas, { wall = '#d9d2c8', floor = '#cfc6ba', fov 
     return l;
   };
   const key = makeLight('#fff1dd', 2.5);
-  const dome = makeLight('#dfe8ff', 1.25);
+  const dome = makeLight('#fff7ec', 1.35);
   scene.add(new THREE.HemisphereLight('#ffffff', '#b9a993', 0.55));
 
   const frame = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
