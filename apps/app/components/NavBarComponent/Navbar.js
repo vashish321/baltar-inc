@@ -10,7 +10,7 @@ const navItems = {
   Technology: ['Toronto Media Inc.', 'Cre8ive Studio'],
   Consulting: ['Archon Engineering'],
   Hospitality: ['Savour & Sip'],
-  Fashion: ['VR (Luxury Eyewear & Fashion Tech)', 'Le Mode Co.'],
+  Fashion: ['VR (Luxury Eyewear & Fashion Tech)'],
   Media: ['Consumer Pulse', 'Zeitgeist Media'],
   Retail: ['Baltar Prime'],
 };
@@ -18,7 +18,6 @@ const navItems = {
 const hrefMap = {
   'transac': '/transac',
   'toronto media inc.': '/toronto-media-inc',
-  'le mode co.': '/le-mode-co',
   'savour & sip': '/savour-and-sip',
   'consumer pulse': '/consumer-pulse',
   'vr (luxury eyewear & fashion tech)': '/vr',

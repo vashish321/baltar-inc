@@ -13,7 +13,6 @@ const footerSections = {
     { name: 'Baltar International', href: '/baltar-international', external: false },
   ],
   'Brands': [
-    { name: 'Le Mode Co.', href: '/le-mode-co', external: false },
     { name: 'Savour & Sip', href: '/savour-and-sip', external: false },
   ],
   'Company': [

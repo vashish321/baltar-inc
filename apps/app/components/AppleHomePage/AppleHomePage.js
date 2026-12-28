@@ -40,7 +40,7 @@ const DIVISIONS = [
     img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80',
     imgPos: 'center 30%',
     primary: { label: 'Explore VR', href: '/vr' },
-    secondary: { label: 'Le Mode Co.', href: '/le-mode-co' },
+    secondary: { label: 'Enquire', href: '/contact-us' },
   },
   {
     id: 'consultancy',

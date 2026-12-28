@@ -17,7 +17,6 @@ export default function LayoutClient({ children }) {
     pathname.startsWith('/transac/') ||
     pathname === '/savour-and-sip-coming-soon' ||
     pathname.startsWith('/vr') ||
-    pathname.startsWith('/le-mode-co') ||
     pathname.startsWith('/consumer-pulse') ||
     pathname.startsWith('/admin') ||
     pathname === '/login' ||

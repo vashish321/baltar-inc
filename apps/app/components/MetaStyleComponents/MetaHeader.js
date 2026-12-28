@@ -22,7 +22,6 @@ const departments = [
     name: 'Baltar Fashion',
     subsidiaries: [
       { label: 'VR', href: '/vr' },
-      { label: 'Le Mode Co.', href: '/le-mode-co' },
     ],
   },
   {

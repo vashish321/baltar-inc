@@ -14,7 +14,6 @@ const PAGES = [
   '/baltar-international',
   '/contact-us',
   '/cookies',
-  '/le-mode-co',
   '/privacy-policy',
   '/savour-and-sip',
   '/savour-and-sip/events',

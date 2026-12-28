@@ -128,33 +128,6 @@ export default function FashionSection() {
               </a>
             </div>
           </motion.div>
-
-          {/* Le Mode Co. */}
-          <motion.div className={styles.serviceCard} variants={fadeInUp}>
-            <div className={styles.cardContent}>
-              <h3>Le Mode Co.</h3>
-              <p>
-                Apparel and accessories with a curated, data-backed shopping experience.
-              </p>
-              <ul className={styles.featureList}>
-                <li>Style quizzes and curated fashion boxes delivered monthly</li>
-                <li>Digital lookbooks showcasing new seasonal collections</li>
-                <li>Integrated influencer management and affiliate tracking</li>
-                <li>Flexible subscriptions and exclusive capsule drops</li>
-              </ul>
-              <p className={styles.serviceDescription}>
-                Fashion, delivered smart—powered by AI, styled by people.
-              </p>
-              <a 
-                href="/le-mode-co" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className={styles.serviceLink}
-              >
-                Discover Le Mode Co. →
-              </a>
-            </div>
-          </motion.div>
         </div>
       </motion.div>
     </section>

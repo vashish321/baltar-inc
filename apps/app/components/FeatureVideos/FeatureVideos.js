@@ -38,7 +38,6 @@ const services = [
     video: '/video/fashion.mp4',
     subsidiaries: [
       { name: 'VR (Luxury Eyewear & Fashion Tech)', desc: 'Augmented style & wearable elegance.', cta: 'View Collections' },
-      { name: 'Le Mode Co.', desc: 'A new way to fashion.', cta: 'Explore Brand' },
     ],
   },
   {
@@ -86,7 +85,6 @@ export default function FeatureVideos() {
     if (lower === 'frontend web design') return '/toronto-media-inc';
     if (lower === 'toronto media inc.') return '/toronto-media-inc';
     if(lower === 'savour & sip') return '/savour-and-sip';
-    if(lower === 'le mode co.') return '/le-mode-co';
     if(lower==='vr (luxury eyewear & fashion tech)') return '/vr';
     if(lower==='consumer pulse') return '/consumer-pulse';
     return '/coming-soon';
