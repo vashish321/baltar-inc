@@ -21,7 +21,6 @@ const nextConfig = {
       ['/technologies/toronto-media-inc/contact', '/toronto-media-inc#start'],
       ['/technologies/toronto-media-inc', '/toronto-media-inc'],
       ['/consulting/baltar-engineering', '/baltar-engineering'],
-      ['/fashion/le-mode-co', '/le-mode-co'],
       ['/fashion/vr', '/vr'],
       ['/sip-and-savour', '/savour-and-sip'],
       // Savour & Sip was cut down to three pages.
