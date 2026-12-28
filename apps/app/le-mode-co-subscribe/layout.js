@@ -1,10 +1,10 @@
 import { pageMeta } from '../../lib/seo';
 
 export const metadata = pageMeta({
-  title: "Choose a Fashion Box Subscription | Le Mode Co",
+  title: "Ask About a Fashion Box | Le Mode Co",
   absolute: true,
   description:
-    "Compare Le Mode Co fashion box packages and choose the one that fits your style.",
+    "Ask Le Mode Co about a monthly curated fashion box. Tell us which box you like and we will write back.",
   path: '/le-mode-co-subscribe',
 });
 

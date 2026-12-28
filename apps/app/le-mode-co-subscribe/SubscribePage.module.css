@@ -260,7 +260,11 @@
 }
 
 .formGroup input,
+.formGroup select,
 .formGroup textarea {
+  box-sizing: border-box;
+  background: #fff;
+  color: #111;
   width: 100%;
   padding: 1rem;
   border: 1px solid #ddd;
@@ -337,6 +341,12 @@
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
+}
+
+.note {
+  margin-top: 1rem;
+  color: #555;
+  font-size: 0.9rem;
 }
 
 /* Success Container */
