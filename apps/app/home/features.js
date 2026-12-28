@@ -1,3 +1,5 @@
+import { PAST_WORK, WEB_DESIGN } from '../../lib/toronto-media-moved.mjs';
+
 /*
  * What the homepage shows. To feature something new, change an entry here and
  * add its pictures to public/home (see components/Site/Picture.js for names).
@@ -27,10 +29,10 @@ export const PANELS = [
   },
   {
     id: 'web-design',
-    brand: 'Toronto Media',
+    brand: 'Workloop',
     title: 'Web design, made in Toronto.',
-    text: 'Custom websites and online stores, from $950.',
-    links: [['Visit Toronto Media', '/toronto-media-inc'], ['See the work', '/toronto-media-inc/past-work']],
+    text: 'One Toronto team for your website and the follow-up after each enquiry.',
+    links: [['Talk to Workloop', WEB_DESIGN], ['See the work', PAST_WORK]],
     image: '/home/phones',
     alt: 'Two phones side by side, one showing the Transac website and one showing Savour & Sip.',
   },

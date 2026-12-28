@@ -1,4 +1,5 @@
 import { SITE_URL } from '../lib/seo';
+import { MOVED } from '../lib/toronto-media-moved.mjs';
 import { INSIGHTS, INSIGHTS_PATH } from './baltar-engineering/insights/posts';
 import { POSTS } from './toronto-media-inc/blog/posts';
 
@@ -19,12 +20,6 @@ const PAGES = [
   '/savour-and-sip/events',
   '/savour-and-sip/menu',
   '/terms-of-service',
-  '/toronto-media-inc',
-  '/toronto-media-inc/ai-ready',
-  '/toronto-media-inc/blog',
-  '/toronto-media-inc/partners',
-  '/toronto-media-inc/past-work',
-  '/toronto-media-inc/services',
   '/transac',
   '/transac/about',
   '/transac/early-access',
@@ -43,7 +38,7 @@ export default function sitemap() {
       url: `${SITE_URL}${INSIGHTS_PATH}/${post.slug}`,
       lastModified: new Date(post.updated ?? post.date),
     })),
-    ...POSTS.map((post) => ({
+    ...POSTS.filter((post) => !MOVED.some(([from]) => from === `/toronto-media-inc/blog/${post.slug}`)).map((post) => ({
       url: `${SITE_URL}/toronto-media-inc/blog/${post.slug}`,
       lastModified: new Date(`${post.updated ?? post.date} UTC`),
     })),

@@ -5,7 +5,7 @@ import styles from './MetaFooter.module.css';
 
 const footerSections = {
   'Technologies': [
-    { name: 'Toronto Media Inc.', href: '/toronto-media-inc', external: false },
+    { name: 'Workloop web design', href: 'https://www.workloop.ca/services/web-design', external: true },
     { name: 'Transac', href: '/transac', external: false },
   ],
   'Consulting': [

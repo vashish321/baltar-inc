@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { WEB_DESIGN } from '../../../lib/toronto-media-moved.mjs';
 import BusinessLink from './BusinessLink';
 import styles from './Site.module.css';
 
 // Businesses open in a new tab.
 const LINKS = [
-  ['Web design', '/toronto-media-inc'],
+  ['Web design', WEB_DESIGN],
   ['Engineering', '/baltar-engineering'],
   ['Catering', '/savour-and-sip'],
   ['AI automation', 'https://www.workloop.ca'],

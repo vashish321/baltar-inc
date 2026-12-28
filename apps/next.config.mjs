@@ -1,3 +1,5 @@
+import { MOVED, PAST_WORK, WEB_DESIGN } from './lib/toronto-media-moved.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -14,12 +16,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...MOVED,
       ['/true-cost-index', '/'],
       // Old addresses Google still has on file.
-      ['/technologies/toronto-media-inc/pricing', '/toronto-media-inc/services'],
-      ['/technologies/toronto-media-inc/portfolio', '/toronto-media-inc/past-work'],
-      ['/technologies/toronto-media-inc/contact', '/toronto-media-inc#start'],
-      ['/technologies/toronto-media-inc', '/toronto-media-inc'],
+      ['/technologies/toronto-media-inc/pricing', WEB_DESIGN],
+      ['/technologies/toronto-media-inc/portfolio', PAST_WORK],
+      ['/technologies/toronto-media-inc/contact', WEB_DESIGN],
+      ['/technologies/toronto-media-inc', WEB_DESIGN],
       ['/consulting/baltar-engineering', '/baltar-engineering'],
       ['/fashion/le-mode-co', '/le-mode-co'],
       ['/fashion/vr', '/vr'],
@@ -28,15 +31,15 @@ const nextConfig = {
       ['/savour-and-sip/about', '/savour-and-sip'],
       ['/savour-and-sip/services', '/savour-and-sip/events'],
       ['/savour-and-sip/pricing', '/savour-and-sip/events'],
-      // Frontend Media is now part of Toronto Media.
-      ['/frontend-web-design/portfolio', '/toronto-media-inc/past-work'],
-      ['/frontend-web-design/services', '/toronto-media-inc/services'],
-      ['/frontend-web-design/pricing', '/toronto-media-inc/services'],
-      ['/frontend-web-design/faq', '/toronto-media-inc/services'],
-      ['/frontend-web-design/:path*', '/toronto-media-inc'],
-      ['/frontend-web-design-contact-us', '/toronto-media-inc'],
-      ['/frontend-web-design-comingsoon', '/toronto-media-inc'],
-    ].map(([source, destination]) => ({ source, destination, permanent: true }));
+      // Frontend Media became part of Toronto Media, now Workloop.
+      ['/frontend-web-design/portfolio', PAST_WORK],
+      ['/frontend-web-design/services', WEB_DESIGN],
+      ['/frontend-web-design/pricing', WEB_DESIGN],
+      ['/frontend-web-design/faq', WEB_DESIGN],
+      ['/frontend-web-design/:path*', WEB_DESIGN],
+      ['/frontend-web-design-contact-us', WEB_DESIGN],
+      ['/frontend-web-design-comingsoon', WEB_DESIGN],
+    ].map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
   async rewrites() {
     return [
