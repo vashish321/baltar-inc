@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CONTACT_EMAIL } from '@/lib/email';
+import { WEB3FORMS_ON } from '@/lib/web3forms';
 import styles from '../legal.module.css';
 
 const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -17,8 +18,10 @@ export default function PrivacyPolicyPage() {
       <h2>What we collect and why</h2>
       <ul>
         <li>
-          <strong>Messages you send us.</strong> Our contact and enquiry forms open your own email app. We receive
-          only what you choose to send, such as your name, email, phone number and event or project details. We use
+          <strong>Messages you send us.</strong> {WEB3FORMS_ON
+            ? 'The form on our contact page is sent to us through Web3Forms. Our other enquiry forms open your own email app.'
+            : 'Our contact and enquiry forms open your own email app.'}{' '}
+          We receive only what you choose to send, such as your name, email, phone number and event or project details. We use
           it to answer you, prepare a quote and do the work you ask for.
         </li>
         <li>
@@ -40,7 +43,17 @@ export default function PrivacyPolicyPage() {
         subject to the laws of that country. We share information with others only when you agree or the law requires it.
       </p>
 
+      {WEB3FORMS_ON && (
+        <p>
+          <a href="https://web3forms.com/privacy">Web3Forms</a> delivers messages from our contact page. It operates from
+          India and may process data in several countries. It stores the message and may also store your IP address,
+          browser type and the page you came from, to deliver messages and stop spam. It may send your IP address and
+          email address to spam-checking services.
+        </p>
+      )}
+
       <h2>How long we keep it</h2>
+      {WEB3FORMS_ON && <p>Web3Forms deletes its copy of a message within about three years, unless we delete it sooner.</p>}
       <p>
         We keep messages for as long as we need them to answer you, do the work and meet tax and legal record rules.
         Then we delete them.

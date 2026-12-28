@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import styles from './ContactUs.module.css';
 import { CONTACT_EMAIL, openEmail } from '@/lib/email';
+import { WEB3FORMS_ON, sendForm } from '@/lib/web3forms';
 
 export default function ContactUsPage() {
   const [formData, setFormData] = useState({
@@ -13,7 +14,8 @@ export default function ContactUsPage() {
     description: ''
   });
 
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  // idle, sending, sent (Web3Forms took it), emailed (the visitor's email app was opened) or failed
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     setFormData({
@@ -22,15 +24,30 @@ export default function ContactUsPage() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const writeEmail = () => {
     openEmail('Website enquiry', {
       Name: formData.name,
       Email: formData.email,
       Phone: formData.phone,
       Message: formData.description
     });
-    setIsSubmitted(true);
+    setStatus('emailed');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!WEB3FORMS_ON) return writeEmail();
+    if (status === 'sending') return;
+    const botcheck = e.currentTarget.elements.botcheck.checked;
+    setStatus('sending');
+    const sent = await sendForm('Website enquiry', {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.description,
+      botcheck
+    });
+    setStatus(sent ? 'sent' : 'failed');
   };
 
   const containerVariants = {
@@ -72,7 +89,15 @@ export default function ContactUsPage() {
         </motion.div>
 
         <motion.div className={styles.formContainer} variants={itemVariants}>
-          {isSubmitted ? (
+          {status === 'sent' ? (
+            <div className={styles.successMessage} role="status">
+              <h3>Your message is sent</h3>
+              <p>
+                We will reply to {formData.email}. If that address is wrong, write to{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
+            </div>
+          ) : status === 'emailed' ? (
             <motion.div
               className={styles.successMessage}
               initial={{ scale: 0.8, opacity: 0 }}
@@ -84,7 +109,7 @@ export default function ContactUsPage() {
                 Your message is filled in and ready there. If nothing opened, write to{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
-              <button type="button" className={styles.submitButton} onClick={() => setIsSubmitted(false)}>
+              <button type="button" className={styles.submitButton} onClick={() => setStatus('idle')}>
                 Back to my message
               </button>
             </motion.div>
@@ -142,16 +167,29 @@ export default function ContactUsPage() {
                 />
               </div>
 
+              {WEB3FORMS_ON && (
+                <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} aria-hidden="true" />
+              )}
+              {status === 'failed' && (
+                <div role="alert" className={styles.failMessage}>
+                  <p>We could not confirm that your message was sent. Try again, or send it from your own email app.</p>
+                  <button type="button" className={styles.submitButton} onClick={writeEmail}>Write the Email</button>
+                </div>
+              )}
               <motion.button
                 type="submit"
+                disabled={status === 'sending'}
                 className={styles.submitButton}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Write the Email
+                {WEB3FORMS_ON ? (status === 'sending' ? 'Sending…' : 'Send Message') : 'Write the Email'}
               </motion.button>
               <p className={styles.subtitle}>
-                This opens your email app. See our <Link href="/privacy-policy">privacy policy</Link>.
+                {WEB3FORMS_ON
+                  ? 'Your message goes to us through a form service called Web3Forms.'
+                  : 'This opens your email app.'}{' '}
+                See our <Link href="/privacy-policy">privacy policy</Link>.
               </p>
             </form>
           )}

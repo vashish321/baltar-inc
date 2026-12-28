@@ -134,6 +134,23 @@
   margin: 0;
 }
 
+.failMessage {
+  padding: 1.25rem;
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  border-radius: 12px;
+}
+
+.failMessage p {
+  color: #7a1c17;
+  margin: 0 0 1rem;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .backLink {
   text-align: center;
 }
