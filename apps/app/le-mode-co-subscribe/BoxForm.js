@@ -15,7 +15,7 @@ export default function BoxForm({ chosen }) {
         <label htmlFor="box">Box</label>
         <select id="box" name="box" defaultValue={chosen}>
           {PACKAGES.map((pkg) => (
-            <option key={pkg.name} value={pkg.name}>{`${pkg.name}, $${pkg.price} a month`}</option>
+            <option key={pkg.name} value={pkg.name}>{pkg.name}</option>
           ))}
         </select>
       </div>
