@@ -9,7 +9,7 @@ const departments = [
   {
     name: 'Baltar Technologies',
     subsidiaries: [
-      { label: 'Workloop web design', href: WEB_DESIGN },
+      { label: 'Workloop web design', href: WEB_DESIGN, external: true },
       { label: 'Transac', href: '/transac' },
     ],
   },
