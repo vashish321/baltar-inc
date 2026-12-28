@@ -2,6 +2,10 @@ import { MOVED, PAST_WORK, WEB_DESIGN } from './lib/toronto-media-moved.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets the redirects below match an address with or without a final slash in one step. The last redirect tidies all other slashes.
+  skipTrailingSlashRedirect: true,
+  // The homepage links need to know when this is a preview (see lib/toronto-media-moved.mjs).
+  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
   images: {
     remotePatterns: [
       {
@@ -38,7 +42,11 @@ const nextConfig = {
       ['/frontend-web-design/:path*', WEB_DESIGN],
       ['/frontend-web-design-contact-us', WEB_DESIGN],
       ['/frontend-web-design-comingsoon', WEB_DESIGN],
-    ].map(([source, destination]) => ({ source, destination, statusCode: 301 }));
+    ]
+      .flatMap(([source, destination]) => [source, ...(source.includes(':') ? [] : [`${source}/`])].map((from) => ({
+        source: from, destination, statusCode: 301,
+      })))
+      .concat({ source: '/:path+/', destination: '/:path+', permanent: true });
   },
   async rewrites() {
     return [

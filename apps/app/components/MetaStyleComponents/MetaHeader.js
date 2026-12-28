@@ -2,13 +2,14 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { WEB_DESIGN } from '../../../lib/toronto-media-moved.mjs';
 import styles from './MetaHeader.module.css';
 
 const departments = [
   {
     name: 'Baltar Technologies',
     subsidiaries: [
-      { label: 'Toronto Media Inc.', href: '/toronto-media-inc' },
+      { label: 'Workloop web design', href: WEB_DESIGN },
       { label: 'Transac', href: '/transac' },
     ],
   },

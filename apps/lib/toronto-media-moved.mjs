@@ -1,6 +1,9 @@
 // Toronto Media is part of Workloop. Each old address has a page with the same content there.
 // Publish the Workloop pages before this file, or visitors land on "not found".
-const WORKLOOP = 'https://www.workloop.ca';
+// On a Vercel preview they go to the matching Workloop preview instead, so the move can be reviewed before either is live.
+const WORKLOOP = process.env.VERCEL_ENV === 'preview' || process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview'
+  ? 'https://workloop-git-toronto-media-move-vashish-ramoutars-projects.vercel.app'
+  : 'https://www.workloop.ca';
 export const WEB_DESIGN = `${WORKLOOP}/services/web-design`;
 export const PAST_WORK = `${WORKLOOP}/web-design/past-work`;
 
