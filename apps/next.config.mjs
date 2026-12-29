@@ -5,7 +5,11 @@ const nextConfig = {
   // Lets the redirects below match an address with or without a final slash in one step. The last redirect tidies all other slashes.
   skipTrailingSlashRedirect: true,
   // The homepage links need to know when this is a preview (see lib/toronto-media-moved.mjs).
-  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
+  env: {
+    NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '',
+    // Saved in Vercel as WEB3FORMS_KEY. The browser needs it, and Web3Forms means it to be public (see lib/web3forms.js).
+    NEXT_PUBLIC_WEB3FORMS_KEY: process.env.WEB3FORMS_KEY ?? '',
+  },
   images: {
     remotePatterns: [
       {

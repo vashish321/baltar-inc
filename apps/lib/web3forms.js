@@ -1,5 +1,5 @@
 // Sends the contact form through Web3Forms once a key is set; until then the form opens the visitor's email app.
-// The key is NEXT_PUBLIC_WEB3FORMS_KEY in Vercel. It is meant to be public: it can only send to its owner's inbox.
+// The key is WEB3FORMS_KEY in Vercel, passed on by next.config.mjs. It is meant to be public: it can only send to its owner's inbox.
 const KEY = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '').trim();
 export const WEB3FORMS_ON = KEY !== '';
 
