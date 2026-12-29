@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { WEB_DESIGN } from '../../../lib/toronto-media-moved.mjs';
 import styles from './MetaFooter.module.css';
 
 const footerSections = {
   'Technologies': [
-    { name: 'Toronto Media Inc.', href: '/toronto-media-inc', external: false },
+    { name: 'Workloop web design', href: WEB_DESIGN, external: true },
     { name: 'Transac', href: '/transac', external: false },
   ],
   'Consulting': [

@@ -21,7 +21,6 @@ const FACTS = facts({
       areaServed: 'Canada',
       knowsAbout: ['Web design', 'AI automation', 'Water and wastewater engineering', 'Event catering'],
       subOrganization: [
-        { '@type': 'Organization', name: 'Toronto Media', url: `${SITE_URL}/toronto-media-inc` },
         { '@type': 'Organization', name: 'Baltar Consulting', url: `${SITE_URL}/baltar-engineering` },
         { '@type': 'Organization', name: 'Savour & Sip', url: `${SITE_URL}/savour-and-sip` },
         { '@type': 'Organization', name: 'Workloop', url: 'https://www.workloop.ca' },

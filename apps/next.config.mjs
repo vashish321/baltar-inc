@@ -1,5 +1,11 @@
+import { MOVED, PAST_WORK, WEB_DESIGN } from './lib/toronto-media-moved.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets the redirects below match an address with or without a final slash in one step. The last redirect tidies all other slashes.
+  skipTrailingSlashRedirect: true,
+  // The homepage links need to know when this is a preview (see lib/toronto-media-moved.mjs).
+  env: { NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
   images: {
     remotePatterns: [
       {
@@ -14,12 +20,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...MOVED,
       ['/true-cost-index', '/'],
       // Old addresses Google still has on file.
-      ['/technologies/toronto-media-inc/pricing', '/toronto-media-inc/services'],
-      ['/technologies/toronto-media-inc/portfolio', '/toronto-media-inc/past-work'],
-      ['/technologies/toronto-media-inc/contact', '/toronto-media-inc#start'],
-      ['/technologies/toronto-media-inc', '/toronto-media-inc'],
+      ['/technologies/toronto-media-inc/pricing', WEB_DESIGN],
+      ['/technologies/toronto-media-inc/portfolio', PAST_WORK],
+      ['/technologies/toronto-media-inc/contact', WEB_DESIGN],
+      ['/technologies/toronto-media-inc', WEB_DESIGN],
       ['/consulting/baltar-engineering', '/baltar-engineering'],
       ['/fashion/vr', '/vr'],
       ['/sip-and-savour', '/savour-and-sip'],
@@ -27,15 +34,19 @@ const nextConfig = {
       ['/savour-and-sip/about', '/savour-and-sip'],
       ['/savour-and-sip/services', '/savour-and-sip/events'],
       ['/savour-and-sip/pricing', '/savour-and-sip/events'],
-      // Frontend Media is now part of Toronto Media.
-      ['/frontend-web-design/portfolio', '/toronto-media-inc/past-work'],
-      ['/frontend-web-design/services', '/toronto-media-inc/services'],
-      ['/frontend-web-design/pricing', '/toronto-media-inc/services'],
-      ['/frontend-web-design/faq', '/toronto-media-inc/services'],
-      ['/frontend-web-design/:path*', '/toronto-media-inc'],
-      ['/frontend-web-design-contact-us', '/toronto-media-inc'],
-      ['/frontend-web-design-comingsoon', '/toronto-media-inc'],
-    ].map(([source, destination]) => ({ source, destination, permanent: true }));
+      // Frontend Media became part of Toronto Media, now Workloop.
+      ['/frontend-web-design/portfolio', PAST_WORK],
+      ['/frontend-web-design/services', WEB_DESIGN],
+      ['/frontend-web-design/pricing', WEB_DESIGN],
+      ['/frontend-web-design/faq', WEB_DESIGN],
+      ['/frontend-web-design/:path*', WEB_DESIGN],
+      ['/frontend-web-design-contact-us', WEB_DESIGN],
+      ['/frontend-web-design-comingsoon', WEB_DESIGN],
+    ]
+      .flatMap(([source, destination]) => [source, ...(source.includes(':') ? [] : [`${source}/`])].map((from) => ({
+        source: from, destination, statusCode: 301,
+      })))
+      .concat({ source: '/:path+/', destination: '/:path+', permanent: true });
   },
   async rewrites() {
     return [
