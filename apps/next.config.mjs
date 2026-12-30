@@ -2,6 +2,7 @@ import { MOVED, PAST_WORK, WEB_DESIGN } from './lib/toronto-media-moved.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   // Lets the redirects below match an address with or without a final slash in one step. The last redirect tidies all other slashes.
   skipTrailingSlashRedirect: true,
   // The homepage links need to know when this is a preview (see lib/toronto-media-moved.mjs).
@@ -55,6 +56,12 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+          // Report-only CSP first so inline Next.js scripts, Web3Forms, Unsplash, and Pexels stay unbroken while violations are observed.
+          {
+            key: 'Content-Security-Policy-Report-Only',
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; media-src 'self' https://videos.pexels.com; connect-src 'self' https://api.web3forms.com https://baltar-inc-1.onrender.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com mailto:",
+          },
         ],
       },
     ];
