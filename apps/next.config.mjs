@@ -12,14 +12,8 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-      {
-        protocol: 'http',
-        hostname: '**',
-      },
+      // Only hosts the pages really use. A wildcard lets anyone resize their own pictures on this site's allowance.
+      { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
   async redirects() {
@@ -52,11 +46,16 @@ const nextConfig = {
       })))
       .concat({ source: '/:path+/', destination: '/:path+', permanent: true });
   },
-  async rewrites() {
+  async headers() {
     return [
       {
-        source: '/api/:path*',
-        destination: 'https://baltar-inc-1.onrender.com/api/:path*',
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+        ],
       },
     ];
   },
