@@ -7,6 +7,7 @@ import { POSTS } from './toronto-media-inc/blog/posts';
 const PAGES = [
   '',
   '/baltar-engineering',
+  '/baltar-engineering/building-reports',
   '/baltar-engineering/expertise',
   '/baltar-engineering/insights',
   '/baltar-engineering/projects',
